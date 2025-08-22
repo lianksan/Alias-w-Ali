@@ -64,6 +64,7 @@ struct MeshGradientView: View {
             )
             .ignoresSafeArea()
             .opacity(0.05)
+            .allowsHitTesting(false)
             .onAppear {
                 Timer.scheduledTimer(withTimeInterval: 2, repeats: true) { _ in
                     currentIndex = (currentIndex + 1) % allColorSets.count
@@ -72,6 +73,8 @@ struct MeshGradientView: View {
                     }
                 }
             }
+        } else {
+                    EmptyView()
         }
     }
 }
