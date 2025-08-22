@@ -876,9 +876,6 @@
         }
       }
     },
-    "Special sets" : {
-
-    },
     "Split into at least two teams. Teams take turns playing." : {
       "comment" : "1. HowToPlayView",
       "extractionState" : "manual",
