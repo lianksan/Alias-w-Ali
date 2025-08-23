@@ -43,9 +43,19 @@ struct HomeView: View {
                     Text("Explain words without using the word itself, any translations, gestures, or root words.")
                         .roundedFont(size: 16, weight: .medium, color: Color("White70"))
                     Spacer().frame(maxHeight: 12)
-                    Text("Developed by Pavel Liankevich")
-                        .roundedFont(size: 14, weight: .regular, color: Color("White70"))
-                        .opacity(0.6)
+//                    Text("Developed by Pavel Liankevich")
+//                        .roundedFont(size: 14, weight: .regular, color: Color("White70"))
+//                        .opacity(0.6)
+                    HStack(spacing: 4) {
+                        Text("Developed by")
+                            .roundedFont(size: 14, weight: .regular, color: Color("White70"))
+                        Link(destination: URL(string: "https://buymeacoffee.com/lenkevich")!) {
+                            Text("Pavel Liankevich")
+                                .roundedFont(size: 14, weight: .regular, color: Color("White70"))
+                                .underline()
+                        }
+                    }
+                    .opacity(0.6)
                     
                 }
                 .multilineTextAlignment(.center)

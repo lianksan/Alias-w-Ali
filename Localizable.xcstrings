@@ -106,13 +106,13 @@
         "be" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Аліес з Аліенам"
+            "value" : "Аліес з Алі"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Alies wAlien"
+            "value" : "Alies w Ali"
           }
         },
         "pl" : {
@@ -124,13 +124,13 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Алиас с Алиеном"
+            "value" : "Алиас с Али"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Алієс з Алієном"
+            "value" : "Алієс з Алі"
           }
         }
       }
@@ -310,31 +310,41 @@
         }
       }
     },
-    "Developed by Pavel Liankevich" : {
+    "Developed by" : {
+
+    },
+    "Developed by " : {
       "comment" : "1. HomeView. Developer",
+      "extractionState" : "stale",
       "localizations" : {
         "be" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Распрацаваў Паўлік Лянкевіч"
+            "value" : "Распрацаваў"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Developed by"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Przedstawiciel Paulik Liankevich"
+            "value" : "Przedstawiciel"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Сделал Паўлік Лянкевіч"
+            "value" : "Сделал"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Розробив Паўлік Лянкевіч"
+            "value" : "Розробив"
           }
         }
       }
@@ -785,6 +795,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Немає слів"
+          }
+        }
+      }
+    },
+    "Pavel Liankevich" : {
+      "comment" : "1. HomeView. Developer",
+      "localizations" : {
+        "be" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Паўлік Лянкевіч"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paulik Liankevich"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Паўлік Лянкевіч"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Паўлік Лянкевіч"
           }
         }
       }
