@@ -44,7 +44,7 @@ class AudioManager {
     // MARK: - Audio loading
 
     private func loadAudio(named name: String, loops: Int, enableRate: Bool = false) -> AVAudioPlayer? {
-        guard let url = Bundle.main.url(forResource: name, withExtension: "mp3") else {
+        guard let url = Bundle.main.url(forResource: name, withExtension: "wav") else {
             print("Audio file \(name) not found")
             return nil
         }

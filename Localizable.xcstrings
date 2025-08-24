@@ -311,22 +311,11 @@
       }
     },
     "Developed by" : {
-
-    },
-    "Developed by " : {
-      "comment" : "1. HomeView. Developer",
-      "extractionState" : "stale",
       "localizations" : {
         "be" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Распрацаваў"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Developed by"
           }
         },
         "pl" : {
