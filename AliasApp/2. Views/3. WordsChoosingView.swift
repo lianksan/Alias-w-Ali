@@ -21,7 +21,7 @@ struct WordsChoosingView: View {
             
             VStack(spacing: 16) {
                 ScrollView(.vertical, showsIndicators: false) {
-                    Spacer().frame(height: 60)
+                    Spacer().frame(height: 64)
                     
                     VStack(spacing: 12) {
                         ForEach(gameManager.wordsManager.wordsLevels) { level in
@@ -42,9 +42,9 @@ struct WordsChoosingView: View {
                             )
                         }
                         .padding(.horizontal, 20)
-                    }.padding(.bottom, 16)
+                    }
                     
-                    Spacer().frame(height: 60)
+                    Spacer().frame(height: 120)
                     Spacer()
                 }
             }
@@ -125,7 +125,7 @@ struct DifficultyCard: View {
             .cornerRadius(30)
             .overlay(
                 RoundedRectangle(cornerRadius: 30)
-                    .stroke(Color("White06"), lineWidth: isSelected ? 0 : 2)
+                    .stroke(Color("White20"), lineWidth: isSelected ? 0 : 2)
             )
         }
     }

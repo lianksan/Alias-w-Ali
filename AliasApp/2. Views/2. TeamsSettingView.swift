@@ -40,7 +40,7 @@ struct TeamsSettingView: View {
                         }
                     )
                 }
-                Spacer().frame(height: 112)
+                Spacer().frame(height: 120)
             }
             
             VStack {

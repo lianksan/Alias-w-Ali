@@ -17,7 +17,7 @@ struct RootView: View {
                         PreparingView()
                     case "round":
                         RoundView()
-                    case "correction":
+                    case "correcting":
                         TurnCorrectingView()
                     case "final":
                         FinalView()

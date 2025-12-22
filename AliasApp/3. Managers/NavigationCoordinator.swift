@@ -2,6 +2,7 @@ import SwiftUI
 
 @Observable
 class NavigationCoordinator {
+    
     var path = NavigationPath()
     
     func bindingForPath() -> Binding<NavigationPath> {
@@ -42,6 +43,7 @@ class NavigationCoordinator {
     }
     
     func reset() {
+        guard path.count > 1 else { return }
         path.removeLast(path.count - 1)
     }
 }

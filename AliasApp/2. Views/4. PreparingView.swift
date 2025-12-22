@@ -27,17 +27,17 @@ struct PreparingView: View {
                 
                 ScrollView(.vertical) {
                     
-                    Spacer().frame(height: 60)
+                    Spacer().frame(height: 80)
                     
-                    VStack(spacing: 20) {
+                    VStack(alignment: .leading, spacing: 28) {
                         
                         ForEach(Array(gameManager.teamsManager.teams.enumerated()), id: \.element.id) { index, team in
-                            VStack(spacing: 6) {
+                            VStack(spacing: 0) {
                                 HStack(spacing: 12) {
+                                    
                                     if index == gameManager.teamsManager.currentTeamIndex {
                                         Image(systemName: "arrow.right")
-                                            .roundedFont(size: 28, weight: .heavy, color: Color("Green100"))
-                                            .frame(width: 30)
+                                            .roundedFont(size: 28, weight: .heavy, color: Color("Yellow100"))
                                     }
                                     
                                     Text(team.name)
@@ -55,17 +55,11 @@ struct PreparingView: View {
                                     }
                                 }
                             }
-                            
-                            if index < gameManager.teamsManager.teams.count - 1 {
-                                Rectangle()
-                                    .fill(Color("White06"))
-                                    .frame(height: 1)
-                            }
                         }
                     }
                     .padding(.horizontal, 20)
+                    
                     Spacer().frame(height: 120)
-                    Spacer()
                 }
             }
             VStack(spacing: 0) {
@@ -78,13 +72,13 @@ struct PreparingView: View {
                     kind: .filled,
                     textColor: Color("Black100"),
                     fillColor: Color("Green100"),
-                    leadingSystemName: "arrow.right",
+                    leadingSystemName: "flag.pattern.checkered",
                     action: {
                         AudioManager.shared.playButton1()
                         coordinator.goToRound()
                     }
                 )
-            }.padding(.bottom, 12)
+            }.padding(.bottom, 28)
         }
         .navigationBarBackButtonHidden(true)
         .interactiveDismissDisabled(true)
