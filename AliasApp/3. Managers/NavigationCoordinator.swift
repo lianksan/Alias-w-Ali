@@ -11,8 +11,8 @@ class NavigationCoordinator {
         )
     }
     
-    func goToSettings() {
-        path.append("settings")
+    func goToTeams() {
+        path.append("teams")
     }
     
     func goToWords() {

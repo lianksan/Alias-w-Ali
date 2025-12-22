@@ -35,7 +35,7 @@ struct HeaderView: View {
     init(
         leftButtonType: LeftButtonType,
         title: LocalizedStringKey,
-        bgOpacity: Double = 0.97,
+        bgOpacity: Double = 0.0,
         showLanguagePopup: Binding<Bool>? = nil
     ) {
         self.leftButtonType = leftButtonType

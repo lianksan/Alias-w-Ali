@@ -15,11 +15,15 @@ class GameManager {
     var wordsManager = WordsManager()
     var roundManager = RoundManager()
     var roundWordsStorage = RoundWordsStorage()
-
+    
+    var skipPenaltyEnabled: Bool = false
     var isGameOver = false
 
     func skipTheWord() {
         roundWordsStorage.addSkipped(word: wordsManager.choosenWordsSet[wordsManager.currentWordIndex])
+        if skipPenaltyEnabled {
+            teamsManager.addPoints(to: teamsManager.currentTeam, -1)
+        }
         wordsManager.removeUsedWord()
         if wordsManager.choosenWordsSet.isEmpty {
             wordsManager.choosenWordsSet = wordsManager.wordsLevels.flatMap { $0.words }

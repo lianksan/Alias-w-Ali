@@ -2,7 +2,7 @@
   {
     "title": "Легко",
     "example": "Абрикос, газон",
-    "icon": "leaf.fill",
+    "icon": "sun.max.fill",
     "words": [
       "абзац",
       "абітурієнт",
@@ -2055,7 +2055,7 @@
   {
     "title": "Нормально",
     "example": "Авоська, графіка",
-    "icon": "camera.macro",
+    "icon": "cloud.rain.fill",
     "words": [
       "абажур",
       "абревіатура",
@@ -5163,7 +5163,7 @@
   {
     "title": "Важко",
     "example": "Агітація, гортань",
-    "icon": "tree.fill",
+    "icon": "tornado",
     "words": [
       "абатство",
       "абстрагування",

@@ -9,8 +9,8 @@ struct RootView: View {
             HomeView()
                 .navigationDestination(for: String.self) { destination in
                     switch destination {
-                    case "settings":
-                        GameSettingsView()
+                    case "teams":
+                        TeamsSettingView()
                     case "words":
                         WordsChoosingView()
                     case "preparing":

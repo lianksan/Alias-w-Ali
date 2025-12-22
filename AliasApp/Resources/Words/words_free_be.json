@@ -2,7 +2,7 @@
   {
     "title": "Лёгка",
     "example": "Абрыкос, карціна",
-    "icon": "leaf.fill",
+    "icon": "sun.max.fill",
     "words": [
       "абзац",
       "абітурыент",
@@ -2046,7 +2046,7 @@
   {
     "title": "Нармальна",
     "example": "Авоська, даніна",
-    "icon": "camera.macro",
+    "icon": "cloud.rain.fill",
     "words": [
       "абажур",
       "абрэвіятура",
@@ -5156,7 +5156,7 @@
   {
     "title": "Складана",
     "example": "Агітацыя, завіруха",
-    "icon": "tree.fill",
+    "icon": "tornado",
     "words": [
       "абацтва",
       "абстрагаванне",

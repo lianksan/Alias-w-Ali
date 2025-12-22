@@ -9,19 +9,12 @@ struct HomeView: View {
     
     @State private var showLanguagePopup = false
     
-//    private var roundTimeBinding: Binding<Int> {
-//            Binding(
-//                get: { gameManager.roundManager.roundTime },
-//                set: { gameManager.roundManager.roundTime = $0 }
-//            )
-//        }
-//
-//        private var pointsToWinBinding: Binding<Int> {
-//            Binding(
-//                get: { gameManager.roundManager.pointsToWin },
-//                set: { gameManager.roundManager.pointsToWin = $0 }
-//            )
-//        }
+    private var skipPenaltyBinding: Binding<Bool> {
+        Binding(
+            get: { gameManager.skipPenaltyEnabled },
+            set: { gameManager.skipPenaltyEnabled = $0 }
+        )
+    }
 
     var body: some View {
         
@@ -33,7 +26,7 @@ struct HomeView: View {
             
             ArcsBackground()
             
-            VStack(spacing: 28) {
+            VStack(spacing: 0) {
                 
                 // MARK: Header
                 
@@ -60,30 +53,37 @@ struct HomeView: View {
                 .frame(maxWidth: 300)
                 
                 Spacer()
+                    .frame(maxHeight: 44)
                 
                 // MARK: Settings
                 
-                MinutesStepper(
-                    title: "Время раунда",
-                    seconds: Binding(
-                        get: { gameManager.roundManager.roundTime },
-                        set: { gameManager.roundManager.roundTime = $0 }
-                    ),
-                    minutesRange: 1...60,
-                    minutesStep: 1
-                )
+                VStack(alignment: .center, spacing: 28) {
+                    MinutesStepper(
+                        title: "Время раунда",
+                        seconds: Binding(
+                            get: { gameManager.roundManager.roundTime },
+                            set: { gameManager.roundManager.roundTime = $0 }
+                        ),
+                        minutesRange: 1...60,
+                        minutesStep: 1
+                    )
 
-                StepperInput(
-                    title: "Очков до победы",
-                    value: Binding(
-                        get: { gameManager.roundManager.pointsToWin },
-                        set: { gameManager.roundManager.pointsToWin = $0 }
-                    ),
-                    range: 50...5000,
-                    step: 50,
-                    displayText: { "\($0)" }
-                )
-
+                    StepperInput(
+                        title: "Очков до победы",
+                        value: Binding(
+                            get: { gameManager.roundManager.pointsToWin },
+                            set: { gameManager.roundManager.pointsToWin = $0 }
+                        ),
+                        range: 50...5000,
+                        step: 50,
+                        displayText: { "\($0)" }
+                    )
+                    
+                    Toggle(
+                        title: "Штраф за пропуск",
+                        isOn: skipPenaltyBinding
+                    )
+                }
                 
                 Spacer()
                 
@@ -121,7 +121,7 @@ struct HomeView: View {
                             trailingSystemName: "arrow.right",
                             action: {
                                 audio.playButton1()
-                                coordinator.goToSettings()
+                                coordinator.goToTeams()
                             }
                         )
                         .runningDashedBorder(cornerRadius: 30, inset: 8)

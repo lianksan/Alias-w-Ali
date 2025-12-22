@@ -2,7 +2,7 @@
   {
     "title": "Easy",
     "example": "Actor, cat, honey",
-    "icon": "leaf.fill",
+    "icon": "sun.max.fill",
     "words": [
       "ability",
       "absence",
@@ -2117,7 +2117,7 @@
   {
     "title": "Medium",
     "example": "Achiever, buffoon",
-    "icon": "camera.macro",
+    "icon": "cloud.rain.fill",
     "words": [
       "abatement",
       "abbreviation",
@@ -6819,7 +6819,7 @@
   {
     "title": "Hard",
     "example": "Abstraction, boon",
-    "icon": "tree.fill",
+    "icon": "tornado",
     "words": [
       "abandonment",
       "abbey",

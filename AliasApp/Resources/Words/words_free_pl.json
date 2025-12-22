@@ -2,7 +2,7 @@
   {
     "title": "Łatwy",
     "example": "Aktor, tajemnica",
-    "icon": "leaf.fill",
+    "icon": "sun.max.fill",
     "words": [
       "petent",
       "prenumerata",
@@ -2045,7 +2045,7 @@
   {
     "title": "Normalny",
     "example": "Abstrakcja, sieczka",
-    "icon": "camera.macro",
+    "icon": "cloud.rain.fill",
     "words": [
       "skrót",
       "abordaż",
@@ -5154,7 +5154,7 @@
   {
     "title": "Trudny",
     "example": "Agronomia, dekolt",
-    "icon": "tree.fill",
+    "icon": "tornado",
     "words": [
       "abstrakcja",
       "odcięta",

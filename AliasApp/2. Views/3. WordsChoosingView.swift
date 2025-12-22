@@ -57,7 +57,7 @@ struct WordsChoosingView: View {
                 if !selectedDifficulties.isEmpty {
                     BigButton(
                         title: "Next",
-                        kind: .outline,
+                        kind: .filled,
                         textColor: Color("Black100"),
                         fillColor: Color("Green100"),
                         trailingSystemName: "arrow.right",
@@ -94,6 +94,7 @@ struct WordsChoosingView: View {
 
 
 struct DifficultyCard: View {
+    
     let icon: String
     let difficulty: String
     let example: String
@@ -124,7 +125,7 @@ struct DifficultyCard: View {
             .cornerRadius(30)
             .overlay(
                 RoundedRectangle(cornerRadius: 30)
-                    .stroke(Color("White06"), lineWidth: isSelected ? 0 : 1)
+                    .stroke(Color("White06"), lineWidth: isSelected ? 0 : 2)
             )
         }
     }

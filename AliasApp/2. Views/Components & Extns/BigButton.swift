@@ -60,7 +60,7 @@ struct BigButton: View {
             EmptyView()
         case .outline:
             RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                .stroke(strokeColor, lineWidth: 2)
+                .stroke(strokeColor, lineWidth: 4)
         }
     }
 }
@@ -73,7 +73,6 @@ private struct OpacityPressStyle: ButtonStyle {
     }
 }
 
-// Example
 #Preview {
     VStack(spacing: 12) {
         BigButton(
