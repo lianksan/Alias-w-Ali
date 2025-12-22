@@ -11,7 +11,7 @@ import Foundation
 class RoundManager {
     
     var roundNumber: Int = 1
-    var roundTime: Int = 30
+    var roundTime: Int = 60
     var pointsToWin: Int = 100
 
     func nextRound() {

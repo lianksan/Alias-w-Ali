@@ -8,7 +8,7 @@
 import Foundation
 import SwiftUI
 
-// FONT MODIFICATOR
+// MARK: FONT MODIFICATOR
 
 extension View {
     func roundedFont(size: CGFloat, weight: Font.Weight = .regular, color: Color = .primary) -> some View {
@@ -33,5 +33,51 @@ struct RoundedCorner: Shape {
                                 byRoundingCorners: corners,
                                 cornerRadii: CGSize(width: radius, height: radius))
         return Path(path.cgPath)
+    }
+}
+
+// MARK: DASHED BORDER
+
+struct RunningDashedBorder: ViewModifier {
+    let cornerRadius: CGFloat
+    let inset: CGFloat
+
+    // фиксируем стиль внутри (никаких дублей в вызове)
+    private let lineWidth: CGFloat = 2
+    private let dash: [CGFloat] = [12, 12]         // штрих, пробел
+    private let speed: CGFloat = 40               // points/sec вдоль контура
+
+    func body(content: Content) -> some View {
+        content.overlay {
+            TimelineView(.animation) { timeline in
+                let t = CGFloat(timeline.date.timeIntervalSinceReferenceDate)
+
+                // длина одного повторяющегося “паттерна” штрихов
+                let dashPeriod = dash.reduce(0, +)
+
+                // фаза крутится по модулю dashPeriod => бесшовно
+                let phase = -(t * speed).truncatingRemainder(dividingBy: dashPeriod)
+
+                RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                    .inset(by: -inset) // одинаковый отступ наружу
+                    .stroke(
+                        Color("Black100").opacity(0.2),
+                        style: StrokeStyle(
+                            lineWidth: lineWidth,
+                            lineCap: .round,
+                            lineJoin: .round,
+                            dash: dash,
+                            dashPhase: phase
+                        )
+                    )
+                    .allowsHitTesting(false)
+            }
+        }
+    }
+}
+
+extension View {
+    func runningDashedBorder(cornerRadius: CGFloat, inset: CGFloat = 10) -> some View {
+        modifier(RunningDashedBorder(cornerRadius: cornerRadius, inset: inset))
     }
 }

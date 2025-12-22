@@ -88,24 +88,21 @@ struct TurnCorrectingView: View {
                             .roundedFont(size: 40, weight: .heavy, color: Color("Black100"))
                     }
                     
-                    Button {
-                        AudioManager.shared.playButton1()
-                        gameManager.nextTurn()
-                        if gameManager.isGameOver {
-                            coordinator.goToFinal()
-                        } else {
-                            coordinator.goBack()
+                    BigButton(
+                        title: "Words are Checked",
+                        kind: .filled,
+                        textColor: Color("Black100"),
+                        fillColor: Color("Green100"),
+                        action: {
+                            AudioManager.shared.playButton1()
+                            gameManager.nextTurn()
+                            if gameManager.isGameOver {
+                                coordinator.goToFinal()
+                            } else {
+                                coordinator.goBack()
+                            }
                         }
-                    } label: {
-                        ButtonPrimary(
-                            leftIcon: "checkmark",
-                            text: "Words Checked",
-                            rightIcon: nil,
-                            textColor: Color("White100"),
-                            bgColor: Color("Black100"),
-                            strokeColor: nil
-                        )
-                    }
+                    )
                 }
                 .padding(.top, 20)
                 .padding(.bottom, 12)

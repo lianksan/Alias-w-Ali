@@ -1,41 +1,71 @@
 import SwiftUI
-
-enum LeftButtonType {
-    case back, close, empty
-}
+import Lottie
 
 struct HeaderView: View {
-    
+
     @Environment(GameManager.self) var gameManager
     @Environment(NavigationCoordinator.self) var coordinator
+    @Environment(AudioManager.self) private var audio
+
+    enum LeftButtonType { case back, close, language }
     
     let leftButtonType: LeftButtonType
     let title: LocalizedStringKey
     let bgOpacity: Double
     
     @State private var showCloseAlert = false
-    
-    init(leftButtonType: LeftButtonType, title: LocalizedStringKey, bgOpacity: Double = 0.97) {
-            self.leftButtonType = leftButtonType
-            self.title = title
-            self.bgOpacity = bgOpacity
+
+    private let showLanguagePopup: Binding<Bool>?
+
+    @AppStorage("SelectedLanguage")
+    private var selectedLanguage: String =
+        Locale.current.language.languageCode?.identifier ?? "en"
+
+    private var languageShortTitle: String {
+        switch selectedLanguage {
+        case "en": return "English"
+        case "pl": return "Polski"
+        case "ru": return "Русский"
+        case "be": return "Беларуская"
+        case "ua": return "Українська"
+        default: return selectedLanguage
         }
-    
+    }
+
+    init(
+        leftButtonType: LeftButtonType,
+        title: LocalizedStringKey,
+        bgOpacity: Double = 0.97,
+        showLanguagePopup: Binding<Bool>? = nil
+    ) {
+        self.leftButtonType = leftButtonType
+        self.title = title
+        self.bgOpacity = bgOpacity
+        self.showLanguagePopup = showLanguagePopup
+    }
+
+
     var body: some View {
-        HStack {
-            leftButton
-                .frame(width: 60, height: 44)
-            Spacer()
+        
+        // MARK: LAYOUT
+        
+        ZStack {
+            HStack {
+                leftButton
+                Spacer()
+                musicButton
+            }
+            .padding(.horizontal, 20)
             Text(title)
                 .multilineTextAlignment(.center)
                 .lineLimit(2)
                 .truncationMode(.tail)
-            Spacer()
-            musicButton
-                .frame(width: 60, height: 44)
+                .frame(maxWidth: .infinity)
+                .allowsHitTesting(false)
         }
-        .background(Color("Black100").opacity(bgOpacity))
+        .frame(height: 48)
         .roundedFont(size: 16, weight: .medium, color: Color("White70"))
+        .background(Color("Black100").opacity(bgOpacity))
         .alert("End the game?", isPresented: $showCloseAlert) {
             Button("No, play", role: .cancel) {}
             Button("Yes, end", role: .destructive) {
@@ -47,50 +77,52 @@ struct HeaderView: View {
         }
     }
     
-    // LEFT BUTTON
-    
+    // MARK: LEFT BUTTON
+
+    @ViewBuilder
     private var leftButton: some View {
         switch leftButtonType {
         case .back:
-            return AnyView(Button(action: {
-                AudioManager.shared.playButton2()
-                AudioManager.shared.playSwipe()
+            Button {
+                audio.playButton2()
+                audio.playSwipe()
                 coordinator.goBack()
-            }) {
+            } label: {
                 Image(systemName: "arrow.left")
-            })
+            }
+
         case .close:
-            return AnyView(Button(action: {
-                AudioManager.shared.playButton2()
+            Button {
+                audio.playButton2()
                 showCloseAlert = true
-            }) {
+            } label: {
                 Image(systemName: "xmark")
-            })
-        case .empty:
-            return AnyView(Image(systemName: "xmark").opacity(0.0))
+            }
+
+        case .language:
+            Button {
+                audio.playButton2()
+                showLanguagePopup?.wrappedValue = true
+            } label: {
+                HStack(spacing: 8) {
+                    Image(systemName: "globe")
+                    Text(languageShortTitle)
+                        .roundedFont(size: 16, weight: .medium, color: Color("White70"))
+                }
+            }
         }
     }
     
-    // MUSIC BUTTON
-    
+    // MARK: RIGHT BUTTON
+
     private var musicButton: some View {
-        Button(action: {
-            AudioManager.shared.playButton2()
-            AudioManager.shared.toggleMusic()
-        }) {
-            Image(systemName: AudioManager.shared.isPlaying ? "speaker.wave.2" : "speaker.slash")
+        Button {
+            audio.playButton2()
+            audio.toggleMusic()
+        } label: {
+            Image(systemName: audio.isPlaying
+                  ? "music.quarternote.3"
+                  : "music.note.slash")
         }
     }
-}
-
-struct BackgroundBlurView: UIViewRepresentable {
-    func makeUIView(context: Context) -> UIView {
-        let view = UIVisualEffectView(effect: UIBlurEffect(style: .regular))
-        DispatchQueue.main.async {
-            view.superview?.superview?.backgroundColor = .clear
-        }
-        return view
-    }
-
-    func updateUIView(_ uiView: UIView, context: Context) {}
 }

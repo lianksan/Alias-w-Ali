@@ -55,23 +55,21 @@ struct WordsChoosingView: View {
                 Spacer()
                 
                 if !selectedDifficulties.isEmpty {
-                    Button {
-                        AudioManager.shared.playButton1()
-                        gameManager.wordsManager.choosenWordsSet = gameManager.wordsManager.wordsLevels
-                            .filter { selectedDifficulties.contains($0.title) }
-                            .flatMap { $0.words }
-                        gameManager.wordsManager.generateNewWord()
-                        coordinator.goToPreparing()
-                    } label: {
-                        ButtonPrimary(
-                            leftIcon: nil,
-                            text: "Next",
-                            rightIcon: "arrow.right",
-                            textColor: Color("Black100"),
-                            bgColor: Color("Green100"),
-                            strokeColor: nil
-                        )
-                    }
+                    BigButton(
+                        title: "Next",
+                        kind: .outline,
+                        textColor: Color("Black100"),
+                        fillColor: Color("Green100"),
+                        trailingSystemName: "arrow.right",
+                        action: {
+                            AudioManager.shared.playButton1()
+                            gameManager.wordsManager.choosenWordsSet = gameManager.wordsManager.wordsLevels
+                                .filter { selectedDifficulties.contains($0.title) }
+                                .flatMap { $0.words }
+                            gameManager.wordsManager.generateNewWord()
+                            coordinator.goToPreparing()
+                        }
+                    )
                 }
             }
             .padding(.bottom, 12)

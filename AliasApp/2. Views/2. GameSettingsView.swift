@@ -34,18 +34,17 @@ struct GameSettingsView: View {
                     }
 
                     HStack {
-                        Button {
-                            AudioManager.shared.playButton2()
-                            gameManager.teamsManager.addNewTeam()
-                        } label: {
-                            ButtonSecondary(
-                                leftIcon: "plus",
-                                text: "Add new team",
-                                rightIcon: nil,
-                                textColor: Color("Green100")
-                            )
-                            .padding(.vertical, 10)
-                        }
+                        BigButton(
+                            title: "Add new team",
+                            kind: .outline,
+                            textColor: Color("Black70"),
+                            fillColor: Color("Black20"),
+                            leadingSystemName: "plus",
+                            action: {
+                                AudioManager.shared.playButton2()
+                                gameManager.teamsManager.addNewTeam()
+                            }
+                        )
                         Spacer()
                     }
                 }
@@ -58,19 +57,17 @@ struct GameSettingsView: View {
                 
                 Spacer()
                 
-                Button {
-                    AudioManager.shared.playButton1()
-                    coordinator.goToWords()
-                } label: {
-                    ButtonPrimary(
-                        leftIcon: nil,
-                        text: "Choose the Words",
-                        rightIcon: "arrow.right",
-                        textColor: Color("Black100"),
-                        bgColor: Color("Green100"),
-                        strokeColor: nil
-                    )
-                }
+                BigButton(
+                    title: "Choose the Words",
+                    kind: .outline,
+                    textColor: Color("Black100"),
+                    fillColor: Color("Green100"),
+                    trailingSystemName: "arrow.right",
+                    action: {
+                        AudioManager.shared.playButton1()
+                        coordinator.goToWords()
+                    }
+                )
             }
             .padding(.bottom, 12)
         }

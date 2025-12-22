@@ -73,19 +73,17 @@ struct PreparingView: View {
                 
                 Spacer()
                 
-                Button {
-                    AudioManager.shared.playButton1()
-                    coordinator.goToRound()
-                } label: {
-                    ButtonPrimary(
-                        leftIcon: nil,
-                        text: "Let’s go",
-                        rightIcon: "arrow.right",
-                        textColor: Color("Black100"),
-                        bgColor: Color("Green100"),
-                        strokeColor: nil
-                    )
-                }
+                BigButton(
+                    title: "Let's Start",
+                    kind: .filled,
+                    textColor: Color("Black100"),
+                    fillColor: Color("Green100"),
+                    leadingSystemName: "arrow.right",
+                    action: {
+                        AudioManager.shared.playButton1()
+                        coordinator.goToRound()
+                    }
+                )
             }.padding(.bottom, 12)
         }
         .navigationBarBackButtonHidden(true)

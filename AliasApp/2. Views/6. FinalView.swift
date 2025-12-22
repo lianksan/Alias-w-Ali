@@ -82,20 +82,18 @@ struct FinalView: View {
                             .roundedFont(size: 28, weight: .heavy, color: Color("Black100"))
                             .lineLimit(nil)
                             .fixedSize(horizontal: false, vertical: true)
-                        Button {
-                            AudioManager.shared.playButton1()
-                            gameManager.newGame()
-                            coordinator.reset()
-                        } label: {
-                            ButtonPrimary(
-                                leftIcon: nil,
-                                text: "Play Again",
-                                rightIcon: "arrow.right",
-                                textColor: Color("White100"),
-                                bgColor: Color("Black100"),
-                                strokeColor: nil
-                            )
-                        }
+                        BigButton(
+                            title: "Play Again",
+                            kind: .filled,
+                            textColor: Color("White100"),
+                            fillColor: Color("Black100"),
+                            trailingSystemName: "arrow.right",
+                            action: {
+                                AudioManager.shared.playButton1()
+                                gameManager.newGame()
+                                coordinator.reset()
+                            }
+                        )
                     }
                     .padding(.top, 32)
                     .padding(.bottom, 12)
