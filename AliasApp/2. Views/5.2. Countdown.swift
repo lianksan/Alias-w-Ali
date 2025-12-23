@@ -12,6 +12,11 @@ struct CountDownView: View {
     @Environment(NavigationCoordinator.self) var coordinator
     @Environment(AudioManager.self) private var audio
     
+    @State private var countdownValue = 3
+    @State private var countdownTimer: Timer?
+    @State private var numberOffset: CGFloat = 0
+    @State private var isCancelled = false
+    
     var body: some View {
         
         ZStack {
@@ -24,8 +29,12 @@ struct CountDownView: View {
             
             VStack(spacing: 48) {
                 Spacer()
-                Text("3")
+                Text(String(countdownValue))
                     .roundedFont(size: 160, weight: .heavy, color: Color("Yellow100"))
+                    .offset(y: numberOffset)
+                    .onChange(of: countdownValue) { _, _ in
+                        animateNumber()
+                    }
                 BigButton(
                     title: "Stop",
                     kind: .outline,
@@ -33,11 +42,51 @@ struct CountDownView: View {
                     strokeColor: Color("White20"),
                     action: {
                         audio.playButton1()
-                        // add go back function here
+                        cancelCountdown()
+                        coordinator.goBack()
                     }
                 )
                 Spacer()
             }
+        }
+        .onAppear {
+            startCountdown()
+            animateNumber()
+        }
+        .onDisappear {
+            cancelCountdown()
+        }
+        .navigationBarBackButtonHidden(true)
+        .interactiveDismissDisabled(true)
+    }
+    
+    private func startCountdown() {
+        countdownTimer?.invalidate()
+        countdownValue = 3
+        isCancelled = false
+        
+        countdownTimer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { _ in
+            guard !isCancelled else { return }
+            
+            if countdownValue > 1 {
+                countdownValue -= 1
+            } else {
+                countdownTimer?.invalidate()
+                coordinator.goToRound()
+            }
+        }
+    }
+    
+    private func cancelCountdown() {
+        isCancelled = true
+        countdownTimer?.invalidate()
+        countdownTimer = nil
+    }
+    
+    private func animateNumber() {
+        numberOffset = -24
+        withAnimation(.easeOut(duration: 0.35)) {
+            numberOffset = 0
         }
     }
 }

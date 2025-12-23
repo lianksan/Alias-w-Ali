@@ -85,7 +85,7 @@ struct PreparingView: View {
                     leadingSystemName: "flag.fill",
                     action: {
                         audio.playButton1()
-                        coordinator.goToRound()
+                        coordinator.goToCountdown()
                     }
                 )
             }

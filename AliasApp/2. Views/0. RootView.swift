@@ -15,6 +15,8 @@ struct RootView: View {
                         WordsChoosingView()
                     case "preparing":
                         PreparingView()
+                    case "countdown":
+                        CountDownView()
                     case "round":
                         RoundView()
                     case "correcting":
