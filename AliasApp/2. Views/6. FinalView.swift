@@ -5,83 +5,74 @@ struct FinalView: View {
     
     @Environment(GameManager.self) var gameManager
     @Environment(NavigationCoordinator.self) var coordinator
+    @Environment(AudioManager.self) var audio
 
     var body: some View {
         
         ZStack {
             
-            // BACKGROUND
+            // MARK: Background
             
-            Color("Black100")
-                .edgesIgnoringSafeArea(.all)
+            Color("Black100").edgesIgnoringSafeArea(.all)
             
-            MeshGradientView()
+            ArcsBackground()
+                
+            // MARK: Teams
             
-            VStack(spacing: 24) {
+            ScrollView(.vertical) {
                 
-                // HEADER
+                Spacer().frame(height: 80)
                 
-                HeaderView(leftButtonType: .close, title: "That's it", bgOpacity: 0.0)
-                
-                // TEAMS
-                
-                ScrollView(.vertical) {
-                    VStack(spacing: 16) {
-                        
-                        ForEach(Array(gameManager.teamsManager.teams.enumerated()), id: \.element.id) { index, team in
-                            VStack(spacing: 2) {
-                                HStack(spacing: 16) {
-                                    if team.isWinner {
-                                        Image(systemName: "star.fill")
-                                            .roundedFont(size: 28, weight: .heavy, color: Color("Green100"))
-                                            .frame(width: 30)
-                                    }
-                                    
-                                    Text(team.name)
-                                        .roundedFont(size: 28, weight: .heavy, color: team.isWinner ? Color("White100") : Color("White70"))
-                                    Spacer()
-                                    Text(String(team.score))
-                                        .roundedFont(size: 28, weight: .heavy, color: team.isWinner ? Color("Green100") : Color("White70"))
-                                }
-                                if team.isWinner {
-                                    HStack {
-                                        Text("Winner!")
-                                            .roundedFont(size: 16, weight: .medium, color: Color("White70"))
-                                            .padding(.leading, 47)
-                                        Spacer()
-                                    }
-                                }
+                VStack(spacing: 28) {
+                    
+                    ForEach(Array(gameManager.teamsManager.teams.enumerated()), id: \.element.id) { index, team in
+                        HStack(spacing: 12) {
+                            if team.isWinner {
+                                Image(systemName: "trophy.fill")
+                                    .roundedFont(size: 28, weight: .heavy, color: Color("Green100"))
                             }
                             
-                            if index < gameManager.teamsManager.teams.count - 1 {
-                                Rectangle()
-                                    .fill(Color("White06"))
-                                    .frame(height: 1)
-                            }
+                            Text(team.name)
+                                .roundedFont(size: 28, weight: .heavy, color: team.isWinner ? Color("White100") : Color("White70"))
+                            Spacer()
+                            Text(String(team.score))
+                                .roundedFont(size: 28, weight: .heavy, color: team.isWinner ? Color("Green100") : Color("White70"))
                         }
                     }
-                    .padding(.horizontal, 20)
+                    
+                    Spacer().frame(height: 300)
                 }
+                .padding(.horizontal, 20)
+            }
+            
+            VStack(spacing: 0) {
+                
+                // MARK: Header
+                
+                HeaderView(leftButtonType: .close, title: "Game is finished", bgOpacity: 0.0)
                 
                 Spacer()
                 
-                // FOOTER
+                // MARK: Footer
                 
                 VStack(spacing: 0) {
-                    LottieView(animation: .named("green_calm"))
+                    
+                    LottieView(animation: .named("yellow"))
                       .playing()
                       .looping()
                       .frame(maxWidth: .infinity, maxHeight: 100)
                       .onTapGesture {
-                          AudioManager.shared.playTouch()
+                          audio.playTouch()
                       }
                     
                     VStack(spacing: 20) {
-                        Text("Congratulations\non the win!")
+                        
+                        Text("One more game?")
                             .multilineTextAlignment(.center)
                             .roundedFont(size: 28, weight: .heavy, color: Color("Black100"))
                             .lineLimit(nil)
                             .fixedSize(horizontal: false, vertical: true)
+                        
                         BigButton(
                             title: "Play Again",
                             kind: .filled,
@@ -89,18 +80,18 @@ struct FinalView: View {
                             fillColor: Color("Black100"),
                             trailingSystemName: "arrow.right",
                             action: {
-                                AudioManager.shared.playButton1()
+                                audio.playButton1()
                                 gameManager.newGame()
                                 coordinator.reset()
                             }
                         )
                     }
-                    .padding(.top, 32)
-                    .padding(.bottom, 12)
+                    .padding(.top, 36)
+                    .padding(.bottom, 20)
                     .frame(maxWidth: .infinity)
                     .background(
                         Rectangle()
-                            .fill(Color("Green100"))
+                            .fill(Color("Yellow100"))
                             .cornerRadius(30, corners: [.topLeft, .topRight])
                             .ignoresSafeArea(edges: .bottom)
                     )
@@ -108,6 +99,7 @@ struct FinalView: View {
             }
         }
         .overlay(
+            // MARK: Confitti
             LottieView(animation: .named("confitti"))
                 .playing()
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -117,7 +109,7 @@ struct FinalView: View {
                 
         )
         .onAppear() {
-            AudioManager.shared.playFanfare()
+            audio.playFanfare()
         }
         .navigationBarBackButtonHidden(true)
         .interactiveDismissDisabled(true)
@@ -128,4 +120,5 @@ struct FinalView: View {
     FinalView()
         .environment(GameManager())
         .environment(NavigationCoordinator())
+        .environment(AudioManager.shared)
 }

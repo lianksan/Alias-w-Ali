@@ -6,6 +6,7 @@ struct RoundView: View {
     
     @Environment(GameManager.self) var gameManager
     @Environment(NavigationCoordinator.self) var coordinator
+    @Environment(AudioManager.self) var audio
 
     @State private var timeRemaining = 30
     @State private var timerActive = false
@@ -18,33 +19,56 @@ struct RoundView: View {
     @State private var backgroundColor: Color = Color("Yellow100")
     @State private var currentLottie: String = "yellow"
     @State private var currentIcon: String = "heart"
+    
+    @State private var dashPhase: CGFloat = 0
 
     var body: some View {
+        
         ZStack {
+            
+            // MARK: Background
+            
             Color("Black100").edgesIgnoringSafeArea(.all)
+            
+            ArcsBackground()
+            
+            // MARK: Layout
 
             VStack(spacing: 0) {
+                
                 HeaderView(leftButtonType: .close, title: "Round #\(gameManager.roundManager.roundNumber)")
+                
                 timerView
-                Spacer().frame(height: 60)
+                
+                Spacer().frame(height: 80)
+                
                 LottieView(animation: .named(currentLottie))
                     .playing()
                     .looping()
                     .frame(maxWidth: .infinity, maxHeight: 120)
                     .onTapGesture {
-                        AudioManager.shared.playTouch()
+                        audio.playTouch()
                     }
+                
                 VStack(spacing: 0) {
+                    
+                    // MARK: Card
+                    
                     Spacer()
+                    
                     wordCard
+                    
                     Spacer()
+                    
+                    // MARK: Buttons
+                    
                     VStack(spacing: 12) {
                         HStack(spacing: 12) {
                             VStack(spacing: 8) {
                                 Button {
                                     backgroundColor = Color("Red100")
                                     currentLottie = "red"
-                                    AudioManager.shared.playSkip()
+                                    audio.playSkip()
                                     gameManager.skipTheWord()
                                     buttonsDisabled = true
                                     if !timerActive {
@@ -80,7 +104,7 @@ struct RoundView: View {
                                 Button {
                                     backgroundColor = Color("Green100")
                                     currentLottie = "green_happy"
-                                    AudioManager.shared.playCorrect()
+                                    audio.playCorrect()
                                     gameManager.guessTheWord()
                                     buttonsDisabled = true
                                     if !timerActive {
@@ -118,7 +142,7 @@ struct RoundView: View {
             }
             .onAppear {
                 startTimer()
-                AudioManager.shared.playStart()
+                audio.playStart()
             }
             .onDisappear {
                 stopTimer()
@@ -132,32 +156,65 @@ struct RoundView: View {
         .interactiveDismissDisabled(true)
     }
     
-    // MARK: TIMER
+    // MARK: Timer
 
     private var timerView: some View {
-        VStack(spacing: 12) {
-            GeometryReader { geometry in
-                ZStack(alignment: .leading) {
-                    RoundedRectangle(cornerRadius: 5)
-                        .fill(Color("White06"))
-                        .frame(height: 2)
-                    RoundedRectangle(cornerRadius: 5)
-                        .fill(Color("White70"))
-                        .frame(width: geometry.size.width * CGFloat(timeRemaining) / CGFloat(gameManager.roundManager.roundTime), height: 2)
-                        .animation(.linear(duration: 1), value: timeRemaining)
-                }
-            }
-            .frame(height: 2)
-            .padding(.horizontal, 20)
-            if timeRemaining <= 0 {
-                Text("Time is over")
-                    .roundedFont(size: 14, weight: .regular, color: Color("Red100"))
-            } else {
-                Text("Time left: \(timeRemaining)s")
-                    .roundedFont(size: 14, weight: .regular, color: timeRemaining > 5 ? Color("White70") : Color("Red100"))
+        GeometryReader { geometry in
+            ZStack(alignment: .leading) {
+
+                RoundedRectangle(cornerRadius: 2)
+                    .fill(Color("White20"))
+                    .frame(height: 2)
+
+                RoundedRectangle(cornerRadius: 2)
+                    .fill(timerColor(for: progress)) // 👈 динамический цвет
+                    .frame(
+                        width: geometry.size.width * progress,
+                        height: 2
+                    )
+                    .animation(.linear(duration: 1), value: timeRemaining)
             }
         }
+        .frame(height: 2)
+        .padding(.horizontal, 20)
     }
+    
+    private var progress: CGFloat {
+        guard gameManager.roundManager.roundTime > 0 else { return 0 }
+        return CGFloat(timeRemaining) / CGFloat(gameManager.roundManager.roundTime)
+    }
+
+    private func timerColor(for progress: CGFloat) -> Color {
+        let green = UIColor(named: "Green100")!
+        let yellow = UIColor(named: "Yellow100")!
+        let red = UIColor(named: "Red100")!
+
+        if progress > 0.5 {
+            // Green → Yellow
+            let t = (1.0 - progress) * 2.0
+            return Color(interpolate(from: green, to: yellow, t: t))
+        } else {
+            // Yellow → Red
+            let t = (0.5 - progress) * 2.0
+            return Color(interpolate(from: yellow, to: red, t: t))
+        }
+    }
+
+    private func interpolate(from: UIColor, to: UIColor, t: CGFloat) -> UIColor {
+        var fr: CGFloat = 0, fg: CGFloat = 0, fb: CGFloat = 0, fa: CGFloat = 0
+        var tr: CGFloat = 0, tg: CGFloat = 0, tb: CGFloat = 0, ta: CGFloat = 0
+
+        from.getRed(&fr, green: &fg, blue: &fb, alpha: &fa)
+        to.getRed(&tr, green: &tg, blue: &tb, alpha: &ta)
+
+        return UIColor(
+            red: fr + (tr - fr) * t,
+            green: fg + (tg - fg) * t,
+            blue: fb + (tb - fb) * t,
+            alpha: fa + (ta - fa) * t
+        )
+    }
+
     
     private func startTimer() {
         timeRemaining = gameManager.roundManager.roundTime
@@ -167,11 +224,11 @@ struct RoundView: View {
                 timeRemaining -= 1
 
                 if timeRemaining == 4 {
-                    AudioManager.shared.playTick()
+                    audio.playTick()
                 }
             } else {
                 stopTimer()
-                AudioManager.shared.playFinish()
+                audio.playFinish()
             }
         }
     }
@@ -186,10 +243,27 @@ struct RoundView: View {
     private var wordCard: some View {
         ZStack {
             RoundedRectangle(cornerRadius: 42)
-                .stroke(style: StrokeStyle(lineWidth: 2, dash: [12, 12]))
+                .stroke(
+                    style: StrokeStyle(
+                        lineWidth: 2,
+                        lineCap: .round,
+                        dash: [12, 12],
+                        dashPhase: dashPhase
+                    )
+                )
                 .foregroundColor(Color("Black100").opacity(0.2))
-                .frame(maxWidth: .infinity, maxHeight: 250)
                 .padding(.horizontal, 20)
+                .frame(maxWidth: .infinity, maxHeight: 250)
+                .onAppear {
+                    dashPhase = 0
+                    withAnimation(
+                        .linear(duration: 1.2)
+                        .repeatForever(autoreverses: false)
+                    ) {
+                        dashPhase = -48
+                    }
+                }
+
 
             Image(systemName: currentIcon)
                 .roundedFont(size: 44, weight: .regular, color: Color("Black100").opacity(0.2))
@@ -236,14 +310,13 @@ struct RoundView: View {
                         }
                         .onEnded { value in
                             if value.translation.width > 50 {
-                                AudioManager.shared.playCorrect()
+                                audio.playCorrect()
                                 gameManager.guessTheWord()
                                 if !timerActive {
                                     showPopUp = true
-
                                 }
                             } else if value.translation.width < -50 {
-                                AudioManager.shared.playSkip()
+                                audio.playSkip()
                                 gameManager.skipTheWord()
                                 if !timerActive {
                                     showPopUp = true
@@ -263,4 +336,5 @@ struct RoundView: View {
     RoundView()
         .environment(GameManager())
         .environment(NavigationCoordinator())
+        .environment(AudioManager.shared)
 }

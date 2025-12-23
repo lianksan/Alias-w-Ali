@@ -20,6 +20,8 @@ struct HomeView: View {
         
         ZStack {
             
+            // MARK: Background
+            
             Color("Black100")
                 .edgesIgnoringSafeArea(.all)
                 .ignoresSafeArea()
@@ -41,16 +43,15 @@ struct HomeView: View {
                 
                 // MARK: Top texts
                 
-                VStack(spacing: 0) {
+                VStack(spacing: 8) {
                     Text("app_name")
                         .roundedFont(size: 48, weight: .heavy, color: Color("White100"))
-                    Spacer().frame(maxHeight: 8)
                     Text("Explain words without using their parts, translations, cognates, gestures, facial expressions or pointing to objects.")
                         .roundedFont(size: 14, weight: .regular, color: Color("White70"))
+                        .frame(maxWidth: 320)
                     
                 }
                 .multilineTextAlignment(.center)
-                .frame(maxWidth: 300)
                 
                 Spacer()
                     .frame(maxHeight: 44)
@@ -58,8 +59,9 @@ struct HomeView: View {
                 // MARK: Settings
                 
                 VStack(alignment: .center, spacing: 28) {
+                    
                     MinutesStepper(
-                        title: "Время раунда",
+                        title: "Round time",
                         seconds: Binding(
                             get: { gameManager.roundManager.roundTime },
                             set: { gameManager.roundManager.roundTime = $0 }
@@ -69,7 +71,7 @@ struct HomeView: View {
                     )
 
                     StepperInput(
-                        title: "Очков до победы",
+                        title: "Points to win",
                         value: Binding(
                             get: { gameManager.roundManager.pointsToWin },
                             set: { gameManager.roundManager.pointsToWin = $0 }
@@ -80,7 +82,7 @@ struct HomeView: View {
                     )
                     
                     Toggle(
-                        title: "Штраф за пропуск",
+                        title: "Penalty for skipping",
                         isOn: skipPenaltyBinding
                     )
                 }
@@ -113,6 +115,7 @@ struct HomeView: View {
                     }
                     
                     VStack(spacing: 24) {
+                        
                         BigButton(
                             title: "Set Up Teams",
                             kind: .filled,
@@ -125,6 +128,7 @@ struct HomeView: View {
                             }
                         )
                         .runningDashedBorder(cornerRadius: 30, inset: 8)
+                        
                         HStack(spacing: 4) {
                             Text("Developed by")
                                 .roundedFont(size: 14, weight: .regular, color: Color("Black70"))
@@ -159,4 +163,5 @@ struct HomeView: View {
     HomeView()
         .environment(GameManager())
         .environment(NavigationCoordinator())
+        .environment(AudioManager.shared)
 }

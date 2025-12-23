@@ -11,19 +11,20 @@ struct PreparingView: View {
     
     @Environment(GameManager.self) var gameManager
     @Environment(NavigationCoordinator.self) var coordinator
+    @Environment(AudioManager.self) var audio
 
     var body: some View {
         
         ZStack {
             
-            // BACKGROUND
+            // MARK: Background
             
             Color("Black100")
                 .edgesIgnoringSafeArea(.all)
             
             VStack(spacing: 24) {
                 
-                // TEAMS
+                // MARK: Teams list
                 
                 ScrollView(.vertical) {
                     
@@ -32,7 +33,7 @@ struct PreparingView: View {
                     VStack(alignment: .leading, spacing: 28) {
                         
                         ForEach(Array(gameManager.teamsManager.teams.enumerated()), id: \.element.id) { index, team in
-                            VStack(spacing: 0) {
+                            VStack(spacing: 4) {
                                 HStack(spacing: 12) {
                                     
                                     if index == gameManager.teamsManager.currentTeamIndex {
@@ -41,16 +42,19 @@ struct PreparingView: View {
                                     }
                                     
                                     Text(team.name)
-                                        .roundedFont(size: 28, weight: .heavy, color: Color("White100"))
+                                        .roundedFont(size: 28, weight: .heavy, color: index == gameManager.teamsManager.currentTeamIndex ? Color("White100") : Color("White70"))
+                                    
                                     Spacer()
+                                    
                                     Text(String(team.score))
-                                        .roundedFont(size: 28, weight: .heavy, color: Color("Yellow100"))
+                                        .roundedFont(size: 28, weight: .heavy, color: index == gameManager.teamsManager.currentTeamIndex ? Color("Yellow100") : Color("White70"))
                                 }
+                                
                                 if index == gameManager.teamsManager.currentTeamIndex {
                                     HStack {
                                         Text("It's your turn!")
                                             .roundedFont(size: 16, weight: .medium, color: Color("White70"))
-                                            .padding(.leading, 43)
+                                            .padding(.leading, 47)
                                         Spacer()
                                     }
                                 }
@@ -62,23 +66,30 @@ struct PreparingView: View {
                     Spacer().frame(height: 120)
                 }
             }
+            
             VStack(spacing: 0) {
+                
+                // MARK: Header
+                
                 HeaderView(leftButtonType: .close, title: "Round #\(gameManager.roundManager.roundNumber)")
                 
                 Spacer()
+                
+                // MARK: Footer
                 
                 BigButton(
                     title: "Let's Start",
                     kind: .filled,
                     textColor: Color("Black100"),
                     fillColor: Color("Green100"),
-                    leadingSystemName: "flag.pattern.checkered",
+                    leadingSystemName: "flag.fill",
                     action: {
-                        AudioManager.shared.playButton1()
+                        audio.playButton1()
                         coordinator.goToRound()
                     }
                 )
-            }.padding(.bottom, 28)
+            }
+            .padding(.bottom, 28)
         }
         .navigationBarBackButtonHidden(true)
         .interactiveDismissDisabled(true)
@@ -89,4 +100,5 @@ struct PreparingView: View {
     PreparingView()
         .environment(GameManager())
         .environment(NavigationCoordinator())
+        .environment(AudioManager.shared)
 }

@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct BigButton: View {
+    
     enum Kind { case filled, outline }
 
     let title: String
@@ -18,8 +19,11 @@ struct BigButton: View {
     let action: () -> Void
 
     var body: some View {
+        
         Button(action: action) {
+            
             HStack(spacing: 8) {
+                
                 if let leadingSystemName {
                     Image(systemName: leadingSystemName)
                 }
@@ -71,27 +75,4 @@ private struct OpacityPressStyle: ButtonStyle {
             .opacity(configuration.isPressed ? 0.65 : 1)
             .animation(.easeOut(duration: 0.12), value: configuration.isPressed)
     }
-}
-
-#Preview {
-    VStack(spacing: 12) {
-        BigButton(
-            title: "Play",
-            kind: .filled,
-            textColor: .white,
-            fillColor: .blue,
-            leadingSystemName: "play.fill",
-            action: {}
-        )
-
-        BigButton(
-            title: "Invite",
-            kind: .outline,
-            textColor: .blue,
-            strokeColor: .blue,
-            trailingSystemName: "chevron.right",
-            action: {}
-        )
-    }
-    .padding()
 }

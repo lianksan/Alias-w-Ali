@@ -11,30 +11,29 @@ struct TurnCorrectingView: View {
     
     @Environment(GameManager.self) var gameManager
     @Environment(NavigationCoordinator.self) var coordinator
+    @Environment(AudioManager.self) private var audio
     
     var body: some View {
+        
         ZStack {
             
-            // BG
+            // MARK: Background
             
-            Color("Black100")
-                .ignoresSafeArea()
+            Color("Black100").ignoresSafeArea()
             
-            // TABLE
+            // MARK: Answers list
             
-            ScrollView(.vertical) {
+            VStack(spacing: 0) {
                 
-                VStack(spacing: 0) {
+                ScrollView(.vertical) {
                     
-                    Spacer()
-                        .frame(height: 52)
-
-                    ForEach(gameManager.roundWordsStorage.words) { word in
-                        VStack(spacing: 0) {
-                            Rectangle()
-                                .fill(Color("White06"))
-                                .frame(height: 1)
-                            Spacer()
+                    VStack(alignment: .leading, spacing: 12) {
+                        
+                        Text("Check your answers:")
+                            .roundedFont(size: 16, weight: .medium, color: Color("White70"))
+                            .padding(.top, 16)
+                        
+                        ForEach(gameManager.roundWordsStorage.words) { word in
                             HStack {
                                 Image(systemName: word.isGuessed ? "checkmark" : "xmark")
                                     .roundedFont(size: 24, weight: .semibold, color: word.isGuessed ? Color("Green100") : Color("Red100"))
@@ -43,56 +42,39 @@ struct TurnCorrectingView: View {
                                     .roundedFont(size: 24, weight: .semibold, color: word.isGuessed ? Color("White100") : Color("White70"))
                                 Spacer()
                             }
-                            .contentShape(Rectangle())
+                            .frame(maxWidth: .infinity)
                             .onTapGesture {
                                 AudioManager.shared.playButton2()
                                 gameManager.roundWordsStorage.toggleGuess(for: word)
                             }
-                            Spacer()
+                            .frame(height: 48)
                         }
-                        .frame(height: 60)
+                        
+                        Spacer().frame(height: 28)
                     }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .padding(.horizontal, 20)
                 }
-                .padding(.horizontal, 20)
+                .scrollIndicators(.hidden)
                 
-                Spacer()
-                    .frame(height: 190)
-            }.scrollIndicators(.hidden)
-            
-            VStack(spacing: 0) {
+                // MARK: Footer
                 
-                HStack {
-                    Text("Check guessed words:")
-                        .frame(height: 52)
-                        .roundedFont(size: 16, weight: .medium, color: Color("White70"))
-                    Spacer()
-                }
-                .padding(.horizontal, 20)
-                .background(
-                    Color("Black100")
-                        .opacity(0.97)
-                        .ignoresSafeArea()
-                )
-                
-                Spacer()
-                
-                // FOOTER
+                VStack(spacing: 20) {
                     
-                VStack(spacing: 12) {
-                    
-                    HStack(spacing: 10) {
-                        Text("Earned\npoints")
+                    VStack(spacing: 0) {
+                        Text("Round result:")
                             .multilineTextAlignment(.trailing)
-                            .roundedFont(size: 16, weight: .medium, color: Color("Black100"))
-                        Text("\(gameManager.roundWordsStorage.guessedCount)")
+                            .roundedFont(size: 16, weight: .medium, color: Color("Black70"))
+                        Text("\(gameManager.roundWordsStorage.guessedCount) points")
                             .roundedFont(size: 40, weight: .heavy, color: Color("Black100"))
                     }
                     
                     BigButton(
-                        title: "Words are Checked",
+                        title: "Next",
                         kind: .filled,
-                        textColor: Color("Black100"),
-                        fillColor: Color("Green100"),
+                        textColor: Color("White100"),
+                        fillColor: Color("Black100"),
+                        trailingSystemName: "arrow.right",
                         action: {
                             AudioManager.shared.playButton1()
                             gameManager.nextTurn()
@@ -104,8 +86,8 @@ struct TurnCorrectingView: View {
                         }
                     )
                 }
-                .padding(.top, 20)
-                .padding(.bottom, 12)
+                .padding(.top, 36)
+                .padding(.bottom, 20)
                 .frame(maxWidth: .infinity)
                 .background(
                     Rectangle()
@@ -122,4 +104,5 @@ struct TurnCorrectingView: View {
     TurnCorrectingView()
         .environment(GameManager())
         .environment(NavigationCoordinator())
+        .environment(AudioManager.shared)
 }

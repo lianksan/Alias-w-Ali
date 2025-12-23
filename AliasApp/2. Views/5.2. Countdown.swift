@@ -14,19 +14,37 @@ struct CountDownView: View {
     
     var body: some View {
         
-        VStack {
-            Text("3")
-                .roundedFont(size: 160, weight: .heavy, color: Color("Yellow100"))
-            BigButton(
-                title: "Stop",
-                kind: .outline,
-                textColor: Color("White70"),
-                strokeColor: Color("White20"),
-                action: {
-                    audio.playButton1()
-                    // go back function
-                }
-            )
+        ZStack {
+            
+            // MARK: Background
+            
+            Color("Black100").edgesIgnoringSafeArea(.all)
+            
+            // MARK: Center content
+            
+            VStack(spacing: 48) {
+                Spacer()
+                Text("3")
+                    .roundedFont(size: 160, weight: .heavy, color: Color("Yellow100"))
+                BigButton(
+                    title: "Stop",
+                    kind: .outline,
+                    textColor: Color("White70"),
+                    strokeColor: Color("White20"),
+                    action: {
+                        audio.playButton1()
+                        // add go back function here
+                    }
+                )
+                Spacer()
+            }
         }
     }
+}
+
+#Preview {
+    CountDownView()
+        .environment(GameManager())
+        .environment(NavigationCoordinator())
+        .environment(AudioManager.shared)
 }

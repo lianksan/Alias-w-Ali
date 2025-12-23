@@ -47,15 +47,17 @@ struct HeaderView: View {
 
     var body: some View {
         
-        // MARK: LAYOUT
+        // MARK: Layout
         
         ZStack {
+            
             HStack {
                 leftButton
                 Spacer()
                 musicButton
             }
             .padding(.horizontal, 20)
+            
             Text(title)
                 .multilineTextAlignment(.center)
                 .lineLimit(2)
@@ -77,10 +79,11 @@ struct HeaderView: View {
         }
     }
     
-    // MARK: LEFT BUTTON
+    // MARK: Left button
 
     @ViewBuilder
     private var leftButton: some View {
+        
         switch leftButtonType {
         case .back:
             Button {
@@ -113,9 +116,10 @@ struct HeaderView: View {
         }
     }
     
-    // MARK: RIGHT BUTTON
+    // MARK: Right button
 
     private var musicButton: some View {
+        
         Button {
             audio.playButton2()
             audio.toggleMusic()

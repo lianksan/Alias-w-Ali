@@ -43,11 +43,13 @@ struct StepperInput: View {
 }
 
 struct StepperIconButton: View {
+    
     let icon: String
     let isEnabled: Bool
     let action: () -> Void
 
     var body: some View {
+        
         Button(action: action) {
             Image(systemName: icon)
                 .roundedFont(
@@ -68,10 +70,10 @@ struct StepperIconButton: View {
 
 
 struct MinutesStepper: View {
+    
     let title: LocalizedStringKey
     @Binding var seconds: Int
 
-    /// Минуты на экране
     let minutesRange: ClosedRange<Int>
     let minutesStep: Int
 
@@ -85,12 +87,13 @@ struct MinutesStepper: View {
     }
 
     var body: some View {
+        
         StepperInput(
             title: title,
             value: minutesBinding,
             range: minutesRange,
             step: minutesStep,
-            displayText: { "\($0) мин" }
+            displayText: { "\($0) min" }
         )
     }
 }

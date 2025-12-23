@@ -18,12 +18,19 @@ struct LanguageSelectionOverlay: View {
     ]
 
     var body: some View {
+        
         ZStack {
+            
+            // MARK: Background
+            
             Color("Black100")
                 .ignoresSafeArea()
-                .allowsHitTesting(false) // фон не ловит тапы вообще
+                .allowsHitTesting(false)
+            
+            // MARK: Content
 
             VStack(spacing: 48) {
+                
                 VStack(spacing: 0) {
                     ForEach(languages, id: \.code) { lang in
                         languageButton(label: lang.title, code: lang.code)
@@ -44,6 +51,8 @@ struct LanguageSelectionOverlay: View {
             .padding(.bottom, 20)
         }
     }
+    
+    // MARK: Language row
 
     private func languageButton(label: String, code: String) -> some View {
         let isActive = (code == selectedLanguage)

@@ -8,7 +8,7 @@
 import Foundation
 import SwiftUI
 
-// MARK: FONT MODIFICATOR
+// MARK: Fornt modificator
 
 extension View {
     func roundedFont(size: CGFloat, weight: Font.Weight = .regular, color: Color = .primary) -> some View {
@@ -36,26 +36,23 @@ struct RoundedCorner: Shape {
     }
 }
 
-// MARK: DASHED BORDER
+// MARK: Dashed border
 
 struct RunningDashedBorder: ViewModifier {
     let cornerRadius: CGFloat
     let inset: CGFloat
 
-    // фиксируем стиль внутри (никаких дублей в вызове)
     private let lineWidth: CGFloat = 2
-    private let dash: [CGFloat] = [12, 12]         // штрих, пробел
-    private let speed: CGFloat = 40               // points/sec вдоль контура
+    private let dash: [CGFloat] = [12, 12]
+    private let speed: CGFloat = 40
 
     func body(content: Content) -> some View {
         content.overlay {
             TimelineView(.animation) { timeline in
                 let t = CGFloat(timeline.date.timeIntervalSinceReferenceDate)
 
-                // длина одного повторяющегося “паттерна” штрихов
                 let dashPeriod = dash.reduce(0, +)
 
-                // фаза крутится по модулю dashPeriod => бесшовно
                 let phase = -(t * speed).truncatingRemainder(dividingBy: dashPeriod)
 
                 RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)

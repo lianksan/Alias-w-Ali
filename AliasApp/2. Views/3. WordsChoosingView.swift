@@ -11,19 +11,28 @@ struct WordsChoosingView: View {
     
     @Environment(GameManager.self) var gameManager
     @Environment(NavigationCoordinator.self) var coordinator
+    @Environment(AudioManager.self) var audio
     
     @State private var didSwipe = false
     @State private var selectedDifficulties: Set<String> = []
 
     var body: some View {
         ZStack {
+            
+            // MARK: Background
+            
             Color("Black100").edgesIgnoringSafeArea(.all)
             
             VStack(spacing: 16) {
+                
                 ScrollView(.vertical, showsIndicators: false) {
+                    
                     Spacer().frame(height: 64)
                     
+                    // MARK: Cards
+                    
                     VStack(spacing: 12) {
+                        
                         ForEach(gameManager.wordsManager.wordsLevels) { level in
                             DifficultyCard(
                                 icon: level.icon,
@@ -32,7 +41,7 @@ struct WordsChoosingView: View {
                                 words: level.words,
                                 isSelected: selectedDifficulties.contains(level.title),
                                 onTap: {
-                                    AudioManager.shared.playButton2()
+                                    audio.playButton2()
                                     if selectedDifficulties.contains(level.title) {
                                         selectedDifficulties.remove(level.title)
                                     } else {
@@ -45,14 +54,20 @@ struct WordsChoosingView: View {
                     }
                     
                     Spacer().frame(height: 120)
+                    
                     Spacer()
                 }
             }
             
             VStack(spacing: 0) {
+                
+                // MARK: Header
+                
                 HeaderView(leftButtonType: .back, title: "Words difficulty")
                 
                 Spacer()
+                
+                // MARK: Footer
                 
                 if !selectedDifficulties.isEmpty {
                     BigButton(
@@ -62,7 +77,7 @@ struct WordsChoosingView: View {
                         fillColor: Color("Green100"),
                         trailingSystemName: "arrow.right",
                         action: {
-                            AudioManager.shared.playButton1()
+                            audio.playButton1()
                             gameManager.wordsManager.choosenWordsSet = gameManager.wordsManager.wordsLevels
                                 .filter { selectedDifficulties.contains($0.title) }
                                 .flatMap { $0.words }
@@ -78,7 +93,7 @@ struct WordsChoosingView: View {
             DragGesture()
                 .onEnded { value in
                     if value.translation.width > 50 && !didSwipe {
-                        AudioManager.shared.playSwipe()
+                        audio.playSwipe()
                         didSwipe = true
                         coordinator.goBack()
                         DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
@@ -92,6 +107,7 @@ struct WordsChoosingView: View {
     }
 }
 
+// MARK: Card component
 
 struct DifficultyCard: View {
     
@@ -103,19 +119,27 @@ struct DifficultyCard: View {
     var onTap: () -> Void
 
     var body: some View {
+        
         Button(action: onTap) {
-            HStack(spacing: 14) {
+            
+            HStack(spacing: 16) {
+                
                 Image(systemName: icon)
-                    .roundedFont(size: 40, weight: .semibold, color: isSelected ? Color("Black100") : Color("White70"))
+                    .roundedFont(size: 40, weight: .heavy, color: isSelected ? Color("Black100") : Color("White70"))
                     .frame(width: 56)
-                VStack(alignment: .leading, spacing: 4) {
+                
+                VStack(alignment: .leading, spacing: 6) {
+                    
                     Text(difficulty)
-                        .roundedFont(size: 24, weight: .semibold, color: isSelected ? Color("Black100") : Color("White100"))
+                        .roundedFont(size: 28, weight: .heavy, color: isSelected ? Color("Black100") : Color("White100"))
+                    
                     Text(example)
                         .roundedFont(size: 14, weight: .regular, color: isSelected ? Color("Black100") : Color("White70"))
                         .multilineTextAlignment(.leading)
                 }
+                
                 Spacer()
+                
                 Image(systemName: "checkmark")
                     .roundedFont(size: 24, weight: .semibold, color: isSelected ? Color("Black100") : Color("Black100"))
             }
@@ -125,7 +149,7 @@ struct DifficultyCard: View {
             .cornerRadius(30)
             .overlay(
                 RoundedRectangle(cornerRadius: 30)
-                    .stroke(Color("White20"), lineWidth: isSelected ? 0 : 2)
+                    .stroke(Color("White06"), lineWidth: isSelected ? 0 : 2)
             )
         }
     }
@@ -136,4 +160,5 @@ struct DifficultyCard: View {
     WordsChoosingView()
         .environment(GameManager())
         .environment(NavigationCoordinator())
+        .environment(AudioManager.shared)
 }
