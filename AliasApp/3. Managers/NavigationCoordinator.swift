@@ -23,11 +23,7 @@ class NavigationCoordinator {
     func goToPreparing() {
         path.append("preparing")
     }
-    
-    func goToCountdown() {
-        path.append("countdown")
-    }
-    
+
     func goToRound() {
         path.append("round")
     }

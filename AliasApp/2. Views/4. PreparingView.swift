@@ -13,6 +13,8 @@ struct PreparingView: View {
     @Environment(NavigationCoordinator.self) var coordinator
     @Environment(AudioManager.self) var audio
 
+    @State private var showCountdown = false
+
     var body: some View {
         
         ZStack {
@@ -85,11 +87,26 @@ struct PreparingView: View {
                     leadingSystemName: "flag.fill",
                     action: {
                         audio.playButton1()
-                        coordinator.goToCountdown()
+                        withAnimation(.easeInOut(duration: 0.2)) {
+                            showCountdown = true
+                        }
                     }
                 )
             }
             .padding(.bottom, 28)
+
+            if showCountdown {
+                CountDownView(
+                    onComplete: {
+                        showCountdown = false
+                        coordinator.goToRound()
+                    },
+                    onCancel: {
+                        showCountdown = false
+                    }
+                )
+                .transition(.opacity)
+            }
         }
         .navigationBarBackButtonHidden(true)
         .interactiveDismissDisabled(true)

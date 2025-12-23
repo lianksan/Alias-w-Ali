@@ -8,14 +8,15 @@
 import SwiftUI
 
 struct CountDownView: View {
-    
-    @Environment(NavigationCoordinator.self) var coordinator
     @Environment(AudioManager.self) private var audio
     
     @State private var countdownValue = 3
     @State private var countdownTimer: Timer?
     @State private var numberOffset: CGFloat = 0
     @State private var isCancelled = false
+
+    let onComplete: () -> Void
+    let onCancel: () -> Void
     
     var body: some View {
         
@@ -43,7 +44,7 @@ struct CountDownView: View {
                     action: {
                         audio.playButton1()
                         cancelCountdown()
-                        coordinator.goBack()
+                        onCancel()
                     }
                 )
                 Spacer()
@@ -56,8 +57,6 @@ struct CountDownView: View {
         .onDisappear {
             cancelCountdown()
         }
-        .navigationBarBackButtonHidden(true)
-        .interactiveDismissDisabled(true)
     }
     
     private func startCountdown() {
@@ -72,7 +71,7 @@ struct CountDownView: View {
                 countdownValue -= 1
             } else {
                 countdownTimer?.invalidate()
-                coordinator.goToRound()
+                onComplete()
             }
         }
     }
@@ -92,8 +91,6 @@ struct CountDownView: View {
 }
 
 #Preview {
-    CountDownView()
-        .environment(GameManager())
-        .environment(NavigationCoordinator())
+    CountDownView(onComplete: {}, onCancel: {})
         .environment(AudioManager.shared)
 }
