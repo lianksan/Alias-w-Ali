@@ -123,23 +123,25 @@ struct DifficultyCard: View {
         Button(action: onTap) {
             
             HStack(spacing: 16) {
-                
+
                 Image(systemName: icon)
                     .roundedFont(size: 40, weight: .heavy, color: isSelected ? Color("Black100") : Color("White70"))
                     .frame(width: 56)
-                
+
                 VStack(alignment: .leading, spacing: 6) {
-                    
+
                     Text(difficulty)
                         .roundedFont(size: 28, weight: .heavy, color: isSelected ? Color("Black100") : Color("White100"))
-                    
+                        .lineLimit(1)
+                        .truncationMode(.tail)
+
                     Text(example)
                         .roundedFont(size: 14, weight: .regular, color: isSelected ? Color("Black100") : Color("White70"))
-                        .multilineTextAlignment(.leading)
+                        .lineLimit(1)
+                        .truncationMode(.tail)
                 }
-                
-                Spacer()
-                
+                .frame(maxWidth: .infinity, alignment: .leading)
+
                 Image(systemName: "checkmark")
                     .roundedFont(size: 24, weight: .semibold, color: isSelected ? Color("Black100") : Color("Black100"))
             }
@@ -154,7 +156,6 @@ struct DifficultyCard: View {
         }
     }
 }
-
 
 #Preview {
     WordsChoosingView()

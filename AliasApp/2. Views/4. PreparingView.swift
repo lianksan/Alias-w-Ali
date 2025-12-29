@@ -87,18 +87,18 @@ struct PreparingView: View {
                     leadingSystemName: "flag.fill",
                     action: {
                         audio.playButton1()
+                        audio.playCountdown()
                         withAnimation(.easeInOut(duration: 0.2)) {
                             showCountdown = true
                         }
                     }
                 )
             }
-            .padding(.bottom, 28)
+             .padding(.bottom, 28)
 
             if showCountdown {
                 CountDownView(
                     onComplete: {
-                        showCountdown = false
                         coordinator.goToRound()
                     },
                     onCancel: {
@@ -110,6 +110,9 @@ struct PreparingView: View {
         }
         .navigationBarBackButtonHidden(true)
         .interactiveDismissDisabled(true)
+        .onDisappear {
+            showCountdown = false
+        }
     }
 }
 

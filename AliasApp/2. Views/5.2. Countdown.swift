@@ -1,10 +1,3 @@
-//
-//  5.2. Countdown.swift
-//  Alias
-//
-//  Created by MacBook on 22/12/2025.
-//
-
 import SwiftUI
 
 struct CountDownView: View {
@@ -14,45 +7,53 @@ struct CountDownView: View {
     @State private var countdownTimer: Timer?
     @State private var numberOffset: CGFloat = 0
     @State private var isCancelled = false
-
+    @State private var hasStarted = false
+    
     let onComplete: () -> Void
     let onCancel: () -> Void
     
+    private let speedMultiplier: Double = 1.5
+    private var tickInterval: Double { 1.0 / speedMultiplier } // ~0.6667s
+    
     var body: some View {
-        
         ZStack {
-            
-            // MARK: Background
-            
             Color("Black100").edgesIgnoringSafeArea(.all)
-            
-            // MARK: Center content
             
             VStack(spacing: 48) {
                 Spacer()
+                
                 Text(String(countdownValue))
                     .roundedFont(size: 160, weight: .heavy, color: Color("Yellow100"))
                     .offset(y: numberOffset)
                     .onChange(of: countdownValue) { _, _ in
+                        // звук при смене цифры (но не на первом рендере)
+                        if hasStarted {
+                            audio.playCountdown()
+                        }
                         animateNumber()
                     }
+                
                 BigButton(
                     title: "Stop",
                     kind: .outline,
                     textColor: Color("White70"),
                     strokeColor: Color("White20"),
                     action: {
-                        audio.playButton1()
+                        audio.playButton2()
                         cancelCountdown()
                         onCancel()
                     }
                 )
+                
                 Spacer()
             }
         }
         .onAppear {
+            hasStarted = false
             startCountdown()
             animateNumber()
+            // разрешаем звук только после первичного показа
+            DispatchQueue.main.async { hasStarted = true }
         }
         .onDisappear {
             cancelCountdown()
@@ -64,13 +65,14 @@ struct CountDownView: View {
         countdownValue = 3
         isCancelled = false
         
-        countdownTimer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { _ in
+        countdownTimer = Timer.scheduledTimer(withTimeInterval: tickInterval, repeats: true) { _ in
             guard !isCancelled else { return }
             
             if countdownValue > 1 {
                 countdownValue -= 1
             } else {
                 countdownTimer?.invalidate()
+                countdownTimer = nil
                 onComplete()
             }
         }
@@ -84,7 +86,7 @@ struct CountDownView: View {
     
     private func animateNumber() {
         numberOffset = -24
-        withAnimation(.easeOut(duration: 0.35)) {
+        withAnimation(.easeOut(duration: 0.35 / speedMultiplier)) {
             numberOffset = 0
         }
     }
