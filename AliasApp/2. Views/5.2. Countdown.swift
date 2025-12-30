@@ -2,6 +2,7 @@ import SwiftUI
 
 struct CountDownView: View {
     @Environment(AudioManager.self) private var audio
+    @Environment(\.scenePhase) private var scenePhase
     
     @State private var countdownValue = 3
     @State private var countdownTimer: Timer?
@@ -58,11 +59,25 @@ struct CountDownView: View {
         .onDisappear {
             cancelCountdown()
         }
+        .onChange(of: scenePhase) { _, newPhase in
+            switch newPhase {
+            case .inactive, .background:
+                cancelCountdown()
+            case .active:
+                if countdownTimer == nil && countdownValue > 0 && !isCancelled {
+                    startCountdown()
+                }
+            @unknown default:
+                break
+            }
+        }
     }
     
     private func startCountdown() {
         countdownTimer?.invalidate()
-        countdownValue = 3
+        if countdownValue <= 0 || countdownValue > 3 {
+            countdownValue = 3
+        }
         isCancelled = false
         
         countdownTimer = Timer.scheduledTimer(withTimeInterval: tickInterval, repeats: true) { _ in

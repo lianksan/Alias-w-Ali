@@ -7,6 +7,7 @@ struct RoundView: View {
     @Environment(GameManager.self) var gameManager
     @Environment(NavigationCoordinator.self) var coordinator
     @Environment(AudioManager.self) var audio
+    @Environment(\.scenePhase) private var scenePhase
 
     @State private var timeRemaining = 30
     @State private var timerActive = false
@@ -147,6 +148,18 @@ struct RoundView: View {
             .onDisappear {
                 stopTimer()
             }
+            .onChange(of: scenePhase) { _, newPhase in
+                switch newPhase {
+                case .inactive, .background:
+                    stopTimer()
+                case .active:
+                    if timer == nil, !showPopUp, timeRemaining > 0 {
+                        startTimer()
+                    }
+                @unknown default:
+                    break
+                }
+            }
 
             if showPopUp {
                 TurnCorrectingView()
@@ -217,7 +230,9 @@ struct RoundView: View {
 
     
     private func startTimer() {
-        timeRemaining = gameManager.roundManager.roundTime
+        if timeRemaining <= 0 || timeRemaining > gameManager.roundManager.roundTime {
+            timeRemaining = gameManager.roundManager.roundTime
+        }
         timerActive = true
         timer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { _ in
             if timeRemaining > 0 {
@@ -235,6 +250,7 @@ struct RoundView: View {
 
     private func stopTimer() {
         timer?.invalidate()
+        timer = nil
         timerActive = false
     }
     
