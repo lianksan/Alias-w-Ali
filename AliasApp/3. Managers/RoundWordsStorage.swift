@@ -13,9 +13,15 @@ class RoundWordsStorage {
     ]
     
     var guessedCount: Int {
-        let guessed = words.filter { $0.isGuessed }.count
-        let missed = words.filter { !$0.isGuessed }.count
-        return guessed - missed
+        words.filter { $0.isGuessed }.count
+    }
+
+    var missedCount: Int {
+        words.filter { !$0.isGuessed }.count
+    }
+
+    func calculatePoints(applySkipPenalty: Bool) -> Int {
+        guessedCount - (applySkipPenalty ? missedCount : 0)
     }
     
     func toggleGuess(for word: RoundWord) {
