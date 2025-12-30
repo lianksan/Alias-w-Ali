@@ -20,21 +20,21 @@ class GameManager {
     var isGameOver = false
 
     func skipTheWord() {
-        roundWordsStorage.addSkipped(word: wordsManager.choosenWordsSet[wordsManager.currentWordIndex])
+        ensureWordIsAvailable()
+        guard let currentWord = wordsManager.currentWord else { return }
+
+        roundWordsStorage.addSkipped(word: currentWord)
         wordsManager.removeUsedWord()
-        if wordsManager.choosenWordsSet.isEmpty {
-            wordsManager.choosenWordsSet = wordsManager.wordsLevels.flatMap { $0.words }
-        }
-        wordsManager.generateNewWord()
+        ensureWordIsAvailable()
     }
 
     func guessTheWord() {
-        roundWordsStorage.addGuessed(word: wordsManager.choosenWordsSet[wordsManager.currentWordIndex])
+        ensureWordIsAvailable()
+        guard let currentWord = wordsManager.currentWord else { return }
+
+        roundWordsStorage.addGuessed(word: currentWord)
         wordsManager.removeUsedWord()
-        if wordsManager.choosenWordsSet.isEmpty {
-            wordsManager.choosenWordsSet = wordsManager.wordsLevels.flatMap { $0.words }
-        }
-        wordsManager.generateNewWord()
+        ensureWordIsAvailable()
     }
 
     func nextTurn() {
@@ -64,5 +64,15 @@ class GameManager {
         }
         wordsManager.choosenWordsSet = []
         wordsManager.currentWordIndex = -1
+    }
+
+    func ensureWordIsAvailable() {
+        if wordsManager.choosenWordsSet.isEmpty {
+            wordsManager.choosenWordsSet = wordsManager.wordsLevels.flatMap { $0.words }
+        }
+
+        if wordsManager.currentWord == nil && !wordsManager.choosenWordsSet.isEmpty {
+            wordsManager.generateNewWord()
+        }
     }
 }

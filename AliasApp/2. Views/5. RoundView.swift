@@ -141,6 +141,7 @@ struct RoundView: View {
                 )
             }
             .onAppear {
+                gameManager.ensureWordIsAvailable()
                 startTimer()
                 audio.playStart()
             }

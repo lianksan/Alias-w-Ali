@@ -14,28 +14,32 @@ class WordsManager {
     
     var wordsLevels: [WordsSet] = []
     
-        var choosenWordsSet: [String] = []
-        var currentWordIndex: Int = -1
+    var choosenWordsSet: [String] = []
+    var currentWordIndex: Int = -1
+    private var currentLanguage: String?
 
-        init() {
-            loadWordsForCurrentLanguage()
+    init() {
+        loadWordsForCurrentLanguageIfNeeded()
 
-            NotificationCenter.default.addObserver(
-                forName: UserDefaults.didChangeNotification,
-                object: nil,
-                queue: .main
-            ) { [weak self] _ in
-                self?.loadWordsForCurrentLanguage()
-            }
+        NotificationCenter.default.addObserver(
+            forName: UserDefaults.didChangeNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            self?.loadWordsForCurrentLanguageIfNeeded()
         }
+    }
 
-        private func loadWordsForCurrentLanguage() {
-            let selectedLanguage = UserDefaults.standard.string(forKey: "SelectedLanguage") ?? "en"
-            let filename = "words_free_\(selectedLanguage)"
-            wordsLevels = loadWordsData(from: filename) ?? []
-            choosenWordsSet = []
-            currentWordIndex = -1
-        }
+    private func loadWordsForCurrentLanguageIfNeeded() {
+        let selectedLanguage = UserDefaults.standard.string(forKey: "SelectedLanguage") ?? "en"
+        guard selectedLanguage != currentLanguage else { return }
+
+        currentLanguage = selectedLanguage
+        let filename = "words_free_\(selectedLanguage)"
+        wordsLevels = loadWordsData(from: filename) ?? []
+        choosenWordsSet = []
+        currentWordIndex = -1
+    }
 
     func generateNewWord() {
         if choosenWordsSet.isEmpty {
