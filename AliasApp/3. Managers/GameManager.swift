@@ -21,9 +21,6 @@ class GameManager {
 
     func skipTheWord() {
         roundWordsStorage.addSkipped(word: wordsManager.choosenWordsSet[wordsManager.currentWordIndex])
-        if skipPenaltyEnabled {
-            teamsManager.addPoints(to: teamsManager.currentTeam, -1)
-        }
         wordsManager.removeUsedWord()
         if wordsManager.choosenWordsSet.isEmpty {
             wordsManager.choosenWordsSet = wordsManager.wordsLevels.flatMap { $0.words }
@@ -41,7 +38,8 @@ class GameManager {
     }
 
     func nextTurn() {
-        teamsManager.addPoints(to: teamsManager.currentTeam, roundWordsStorage.guessedCount)
+        let roundPoints = roundWordsStorage.calculatePoints(applySkipPenalty: skipPenaltyEnabled)
+        teamsManager.addPoints(to: teamsManager.currentTeam, roundPoints)
         roundWordsStorage.clear()
         teamsManager.goToNextTeam()
         if teamsManager.currentTeamIndex == 0 {

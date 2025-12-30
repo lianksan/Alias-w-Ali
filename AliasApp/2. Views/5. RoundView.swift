@@ -97,7 +97,7 @@ struct RoundView: View {
                                 }
                                 .disabled(buttonsDisabled)
 
-                                Text("-1 point")
+                                Text(gameManager.skipPenaltyEnabled ? "-1 point" : "0 points")
                                     .roundedFont(size: 14, weight: .regular, color: Color("Black70"))
                             }
                             VStack(spacing: 8) {

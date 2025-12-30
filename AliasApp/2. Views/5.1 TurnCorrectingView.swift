@@ -65,7 +65,7 @@ struct TurnCorrectingView: View {
                         Text("Round result:")
                             .multilineTextAlignment(.trailing)
                             .roundedFont(size: 16, weight: .medium, color: Color("Black70"))
-                        Text("\(gameManager.roundWordsStorage.guessedCount) points")
+                        Text("\(gameManager.roundWordsStorage.calculatePoints(applySkipPenalty: gameManager.skipPenaltyEnabled)) points")
                             .roundedFont(size: 40, weight: .heavy, color: Color("Black100"))
                     }
                     
