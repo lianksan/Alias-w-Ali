@@ -9,6 +9,7 @@ class AudioManager {
     var bgPlayer: AVAudioPlayer?
     private var btn1Player: AVAudioPlayer?
     private var btn2Player: AVAudioPlayer?
+    private var countdownPlayer: AVAudioPlayer?
     private var correctPlayer: AVAudioPlayer?
     private var skipPlayer: AVAudioPlayer?
     private var swipePlayer: AVAudioPlayer?
@@ -31,6 +32,7 @@ class AudioManager {
         skipPlayer = loadAudio(named: "soundSkipped", loops: 0)
         btn1Player = loadAudio(named: "beep", loops: 0)
         btn2Player = loadAudio(named: "click", loops: 0)
+        countdownPlayer = loadAudio(named: "countdown", loops: 0)
         swipePlayer = loadAudio(named: "swipe", loops: 0)
         
         tickPlayer = loadAudio(named: "tic", loops: 0)
@@ -134,6 +136,10 @@ class AudioManager {
     
     func playSwipe() {
         swipePlayer?.play()
+    }
+    
+    func playCountdown() {
+        countdownPlayer?.play()
     }
 
 }

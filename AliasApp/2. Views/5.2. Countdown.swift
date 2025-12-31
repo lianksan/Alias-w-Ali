@@ -1,50 +1,98 @@
-//
-//  5.2. Countdown.swift
-//  Alias
-//
-//  Created by MacBook on 22/12/2025.
-//
-
 import SwiftUI
 
 struct CountDownView: View {
-    
-    @Environment(NavigationCoordinator.self) var coordinator
     @Environment(AudioManager.self) private var audio
     
+    @State private var countdownValue = 3
+    @State private var countdownTimer: Timer?
+    @State private var numberOffset: CGFloat = 0
+    @State private var isCancelled = false
+    @State private var hasStarted = false
+    
+    let onComplete: () -> Void
+    let onCancel: () -> Void
+    
+    private let speedMultiplier: Double = 1.5
+    private var tickInterval: Double { 1.0 / speedMultiplier } // ~0.6667s
+    
     var body: some View {
-        
         ZStack {
-            
-            // MARK: Background
-            
             Color("Black100").edgesIgnoringSafeArea(.all)
-            
-            // MARK: Center content
             
             VStack(spacing: 48) {
                 Spacer()
-                Text("3")
+                
+                Text(String(countdownValue))
                     .roundedFont(size: 160, weight: .heavy, color: Color("Yellow100"))
+                    .offset(y: numberOffset)
+                    .onChange(of: countdownValue) { _, _ in
+                        // звук при смене цифры (но не на первом рендере)
+                        if hasStarted {
+                            audio.playCountdown()
+                        }
+                        animateNumber()
+                    }
+                
                 BigButton(
                     title: "Stop",
                     kind: .outline,
                     textColor: Color("White70"),
                     strokeColor: Color("White20"),
                     action: {
-                        audio.playButton1()
-                        // add go back function here
+                        audio.playButton2()
+                        cancelCountdown()
+                        onCancel()
                     }
                 )
+                
                 Spacer()
             }
+        }
+        .onAppear {
+            hasStarted = false
+            startCountdown()
+            animateNumber()
+            // разрешаем звук только после первичного показа
+            DispatchQueue.main.async { hasStarted = true }
+        }
+        .onDisappear {
+            cancelCountdown()
+        }
+    }
+    
+    private func startCountdown() {
+        countdownTimer?.invalidate()
+        countdownValue = 3
+        isCancelled = false
+        
+        countdownTimer = Timer.scheduledTimer(withTimeInterval: tickInterval, repeats: true) { _ in
+            guard !isCancelled else { return }
+            
+            if countdownValue > 1 {
+                countdownValue -= 1
+            } else {
+                countdownTimer?.invalidate()
+                countdownTimer = nil
+                onComplete()
+            }
+        }
+    }
+    
+    private func cancelCountdown() {
+        isCancelled = true
+        countdownTimer?.invalidate()
+        countdownTimer = nil
+    }
+    
+    private func animateNumber() {
+        numberOffset = -24
+        withAnimation(.easeOut(duration: 0.35 / speedMultiplier)) {
+            numberOffset = 0
         }
     }
 }
 
 #Preview {
-    CountDownView()
-        .environment(GameManager())
-        .environment(NavigationCoordinator())
+    CountDownView(onComplete: {}, onCancel: {})
         .environment(AudioManager.shared)
 }

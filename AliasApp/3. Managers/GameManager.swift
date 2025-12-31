@@ -20,28 +20,26 @@ class GameManager {
     var isGameOver = false
 
     func skipTheWord() {
-        roundWordsStorage.addSkipped(word: wordsManager.choosenWordsSet[wordsManager.currentWordIndex])
-        if skipPenaltyEnabled {
-            teamsManager.addPoints(to: teamsManager.currentTeam, -1)
-        }
+        ensureWordIsAvailable()
+        guard let currentWord = wordsManager.currentWord else { return }
+
+        roundWordsStorage.addSkipped(word: currentWord)
         wordsManager.removeUsedWord()
-        if wordsManager.choosenWordsSet.isEmpty {
-            wordsManager.choosenWordsSet = wordsManager.wordsLevels.flatMap { $0.words }
-        }
-        wordsManager.generateNewWord()
+        ensureWordIsAvailable()
     }
 
     func guessTheWord() {
-        roundWordsStorage.addGuessed(word: wordsManager.choosenWordsSet[wordsManager.currentWordIndex])
+        ensureWordIsAvailable()
+        guard let currentWord = wordsManager.currentWord else { return }
+
+        roundWordsStorage.addGuessed(word: currentWord)
         wordsManager.removeUsedWord()
-        if wordsManager.choosenWordsSet.isEmpty {
-            wordsManager.choosenWordsSet = wordsManager.wordsLevels.flatMap { $0.words }
-        }
-        wordsManager.generateNewWord()
+        ensureWordIsAvailable()
     }
 
     func nextTurn() {
-        teamsManager.addPoints(to: teamsManager.currentTeam, roundWordsStorage.guessedCount)
+        let roundPoints = roundWordsStorage.calculatePoints(applySkipPenalty: skipPenaltyEnabled)
+        teamsManager.addPoints(to: teamsManager.currentTeam, roundPoints)
         roundWordsStorage.clear()
         teamsManager.goToNextTeam()
         if teamsManager.currentTeamIndex == 0 {
@@ -66,5 +64,15 @@ class GameManager {
         }
         wordsManager.choosenWordsSet = []
         wordsManager.currentWordIndex = -1
+    }
+
+    func ensureWordIsAvailable() {
+        if wordsManager.choosenWordsSet.isEmpty {
+            wordsManager.choosenWordsSet = wordsManager.wordsLevels.flatMap { $0.words }
+        }
+
+        if wordsManager.currentWord == nil && !wordsManager.choosenWordsSet.isEmpty {
+            wordsManager.generateNewWord()
+        }
     }
 }
