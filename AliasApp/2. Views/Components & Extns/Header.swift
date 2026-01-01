@@ -11,7 +11,6 @@ struct HeaderView: View {
     
     let leftButtonType: LeftButtonType
     let title: LocalizedStringKey
-    let bgOpacity: Double
     
     @State private var showCloseAlert = false
 
@@ -35,12 +34,10 @@ struct HeaderView: View {
     init(
         leftButtonType: LeftButtonType,
         title: LocalizedStringKey,
-        bgOpacity: Double = 0.0,
         showLanguagePopup: Binding<Bool>? = nil
     ) {
         self.leftButtonType = leftButtonType
         self.title = title
-        self.bgOpacity = bgOpacity
         self.showLanguagePopup = showLanguagePopup
     }
 
@@ -51,12 +48,11 @@ struct HeaderView: View {
         
         ZStack {
             
-            HStack {
+            HStack(alignment: .center) {
                 leftButton
                 Spacer()
                 musicButton
             }
-            .padding(.horizontal, 20)
             
             Text(title)
                 .multilineTextAlignment(.center)
@@ -65,9 +61,8 @@ struct HeaderView: View {
                 .frame(maxWidth: .infinity)
                 .allowsHitTesting(false)
         }
-        .frame(height: 48)
         .roundedFont(size: 16, weight: .medium, color: Color("White70"))
-        .background(Color("Black100").opacity(bgOpacity))
+//        .background(Color("Black100")
         .alert("End the game?", isPresented: $showCloseAlert) {
             Button("No, play", role: .cancel) {}
             Button("Yes, end", role: .destructive) {
@@ -92,6 +87,7 @@ struct HeaderView: View {
                 coordinator.goBack()
             } label: {
                 Image(systemName: "arrow.left")
+                    .frame(width: 60, height: 48)
             }
 
         case .close:
@@ -100,6 +96,7 @@ struct HeaderView: View {
                 showCloseAlert = true
             } label: {
                 Image(systemName: "xmark")
+                    .frame(width: 60, height: 48)
             }
 
         case .language:
@@ -112,6 +109,8 @@ struct HeaderView: View {
                     Text(languageShortTitle)
                         .roundedFont(size: 16, weight: .medium, color: Color("White70"))
                 }
+                .padding(.horizontal, 20)
+                .frame(height: 48)
             }
         }
     }
@@ -127,6 +126,7 @@ struct HeaderView: View {
             Image(systemName: audio.isPlaying
                   ? "music.quarternote.3"
                   : "music.note.slash")
+            .frame(width: 60, height: 48)
         }
     }
 }
