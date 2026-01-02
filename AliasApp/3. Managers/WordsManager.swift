@@ -52,6 +52,7 @@ class WordsManager {
     func removeUsedWord() {
         guard currentWordIndex >= 0, currentWordIndex < choosenWordsSet.count else { return }
         choosenWordsSet.remove(at: currentWordIndex)
+        currentWordIndex = -1
     }
 
     var currentWord: String? {
