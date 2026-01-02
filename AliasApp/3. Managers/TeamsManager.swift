@@ -12,6 +12,7 @@ class TeamsManager {
     
     var teams: [Team] = []
     private(set) var defaultTeamNames: [String] = []
+    private var lastLanguage: String?
 
     init() {
         loadTeamNamesForCurrentLanguage()
@@ -33,6 +34,13 @@ class TeamsManager {
         let lang = UserDefaults.standard.string(forKey: "SelectedLanguage") ?? "en"
         let filename = "teams_\(lang)"
         defaultTeamNames = loadStringArray(from: filename) ?? []
+
+        let languageChanged = lastLanguage != nil && lang != lastLanguage
+        lastLanguage = lang
+
+        if languageChanged {
+            applyDefaultNamesToTeams()
+        }
     }
     
     func addNewTeam() {
@@ -62,6 +70,22 @@ class TeamsManager {
     func addPoints(to team: Team, _ points: Int) {
         if let index = teams.firstIndex(where: { $0.id == team.id }) {
             teams[index].score += points
+        }
+    }
+
+    private func applyDefaultNamesToTeams() {
+        guard !teams.isEmpty else { return }
+
+        var iterator = defaultTeamNames.makeIterator()
+        var fallbackIndex = 1
+
+        for index in teams.indices {
+            if let name = iterator.next() {
+                teams[index].name = name
+            } else {
+                teams[index].name = "Team \(fallbackIndex)"
+                fallbackIndex += 1
+            }
         }
     }
 }

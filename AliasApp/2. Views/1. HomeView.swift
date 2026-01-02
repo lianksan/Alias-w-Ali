@@ -35,7 +35,6 @@ struct HomeView: View {
                 HeaderView(
                     leftButtonType: .language,
                     title: " ",
-                    bgOpacity: 0.0,
                     showLanguagePopup: $showLanguagePopup
                 )
                 
