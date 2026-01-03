@@ -291,6 +291,8 @@ struct RoundView: View {
                     }
                 )
                 .offset(x: dragOffset.width)
+                .rotationEffect(.degrees(cardRotationAngle))
+                .animation(.easeInOut(duration: 0.12), value: dragOffset)
                 .gesture(
                     DragGesture()
                         .onChanged { value in
@@ -329,6 +331,16 @@ struct RoundView: View {
                             currentIcon = "star"
                         }
                 )
+        }
+    }
+    
+    private var cardRotationAngle: Double {
+        if dragOffset.width > 0 {
+            return 5
+        } else if dragOffset.width < 0 {
+            return -5
+        } else {
+            return 0
         }
     }
 }
