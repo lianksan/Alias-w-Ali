@@ -8,7 +8,7 @@ struct StepperInput: View {
     let range: ClosedRange<Int>
     let step: Int
 
-    var displayText: (Int) -> String = { "\($0)" }
+    var displayText: (Int) -> LocalizedStringKey = { "\($0)" }
 
     @Environment(AudioManager.self) private var audio
 

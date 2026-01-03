@@ -4,7 +4,7 @@ struct BigButton: View {
     
     enum Kind { case filled, outline }
 
-    let title: String
+    let title: LocalizedStringKey
     var kind: Kind = .filled
 
     var textColor: Color = .white

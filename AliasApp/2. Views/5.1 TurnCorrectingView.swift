@@ -62,10 +62,10 @@ struct TurnCorrectingView: View {
                 VStack(spacing: 20) {
                     
                     VStack(spacing: 0) {
-                        Text("Round result:")
-                            .multilineTextAlignment(.trailing)
-                            .roundedFont(size: 16, weight: .medium, color: Color("Black70"))
-                        Text("\(gameManager.roundWordsStorage.calculatePoints(applySkipPenalty: gameManager.skipPenaltyEnabled)) points")
+//                        Text("Round result:")
+//                            .multilineTextAlignment(.trailing)
+//                            .roundedFont(size: 16, weight: .medium, color: Color("Black70"))
+                        Text("Points: \(gameManager.roundWordsStorage.calculatePoints(applySkipPenalty: gameManager.skipPenaltyEnabled))")
                             .roundedFont(size: 40, weight: .heavy, color: Color("Black100"))
                     }
                     
@@ -86,7 +86,7 @@ struct TurnCorrectingView: View {
                         }
                     )
                 }
-                .padding(.top, 36)
+                .padding(.top, 40)
                 .padding(.bottom, 20)
                 .frame(maxWidth: .infinity)
                 .background(

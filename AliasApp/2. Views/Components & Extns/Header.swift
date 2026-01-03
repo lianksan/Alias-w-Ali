@@ -26,7 +26,7 @@ struct HeaderView: View {
         case "pl": return "Polski"
         case "ru": return "Русский"
         case "be": return "Беларуская"
-        case "ua": return "Українська"
+        case "uk": return "Українська"
         default: return selectedLanguage
         }
     }

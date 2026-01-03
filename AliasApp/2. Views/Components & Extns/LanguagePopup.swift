@@ -13,7 +13,7 @@ struct LanguageSelectionOverlay: View {
         ("en", "English"),
         ("ru", "Русский"),
         ("be", "Беларуская"),
-        ("ua", "Українська"),
+        ("uk", "Українська"),
         ("pl", "Polski")
     ]
 

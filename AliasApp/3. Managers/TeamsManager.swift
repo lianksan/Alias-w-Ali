@@ -29,7 +29,6 @@ class TeamsManager {
         }
     }
 
-
     private func loadTeamNamesForCurrentLanguage() {
         let lang = UserDefaults.standard.string(forKey: "SelectedLanguage") ?? "en"
         let filename = "teams_\(lang)"
