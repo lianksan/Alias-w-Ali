@@ -6,7 +6,6 @@
 //
 
 import SwiftUI
-import RevenueCat
 
 @main
 struct AliasApp: App {
@@ -17,10 +16,6 @@ struct AliasApp: App {
     
     @AppStorage("SelectedLanguage") var selectedLanguage = Locale.current.language.languageCode?.identifier ?? "en"
     @State private var isReloading = false
-    
-    init() {
-        Purchases.configure(withAPIKey: "Public API key")
-    }
     
     var body: some Scene {
         WindowGroup {
