@@ -17,7 +17,7 @@ struct RoundView: View {
     
     @State private var dragOffset: CGSize = .zero
     @State private var backgroundColor: Color = Color("Yellow100")
-    @State private var currentLottie: String = "yellow"
+    @State private var currentLottie: String = "ali_calm"
     @State private var currentIcon: String = "heart"
     
     @State private var dashPhase: CGFloat = 0
@@ -67,7 +67,7 @@ struct RoundView: View {
                             VStack(spacing: 8) {
                                 Button {
                                     backgroundColor = Color("Red100")
-                                    currentLottie = "red"
+                                    currentLottie = "ali_sad"
                                     audio.playSkip()
                                     gameManager.skipTheWord()
                                     buttonsDisabled = true
@@ -78,7 +78,7 @@ struct RoundView: View {
                                     DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) {
                                         buttonsDisabled = false
                                         backgroundColor = Color("Yellow100")
-                                        currentLottie = "yellow"
+                                        currentLottie = "ali_calm"
                                     }
                                 } label: {
                                     Text("Skip")
@@ -103,7 +103,7 @@ struct RoundView: View {
                             VStack(spacing: 8) {
                                 Button {
                                     backgroundColor = Color("Green100")
-                                    currentLottie = "green_happy"
+                                    currentLottie = "ali_happy"
                                     audio.playCorrect()
                                     gameManager.guessTheWord()
                                     buttonsDisabled = true
@@ -113,7 +113,7 @@ struct RoundView: View {
                                     DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) {
                                         buttonsDisabled = false
                                         backgroundColor = Color("Yellow100")
-                                        currentLottie = "yellow"
+                                        currentLottie = "ali_calm"
                                     }
                                 } label: {
                                     Text("Guessed")
@@ -291,22 +291,24 @@ struct RoundView: View {
                     }
                 )
                 .offset(x: dragOffset.width)
+                .rotationEffect(.degrees(cardRotationAngle))
+                .animation(.easeInOut(duration: 0.12), value: dragOffset)
                 .gesture(
                     DragGesture()
                         .onChanged { value in
                             dragOffset = value.translation
                             if value.translation.width > 50 {
                                 backgroundColor = Color("Green100")
-                                currentLottie = "green_happy"
+                                currentLottie = "ali_pleased"
                                 currentIcon = "heart"
                             } else if value.translation.width < -50 {
                                 backgroundColor = Color("Red100")
-                                currentLottie = "red"
+                                currentLottie = "ali_scared"
                                 currentIcon = "heart.slash"
                             } else {
                                 backgroundColor = Color("Yellow100")
-                                currentLottie = "yellow"
-                                currentIcon = "star"
+                                currentLottie = "ali_calm"
+                                currentIcon = "heart"
                             }
                         }
                         .onEnded { value in
@@ -325,12 +327,22 @@ struct RoundView: View {
                             }
                             dragOffset = .zero
                             backgroundColor = Color("Yellow100")
-                            currentLottie = "yellow"
-                            currentIcon = "star"
+                            currentLottie = "ali_calm"
+                            currentIcon = "heart"
                         }
                 )
         }
     }
+    
+    private var cardRotationAngle: Double {
+            if dragOffset.width > 0 {
+                return 3
+            } else if dragOffset.width < 0 {
+                return -3
+            } else {
+                return 0
+            }
+        }
 }
 
 #Preview {

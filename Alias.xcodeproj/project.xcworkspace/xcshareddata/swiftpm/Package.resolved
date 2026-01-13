@@ -1,5 +1,5 @@
 {
-  "originHash" : "82d884ae2e52fd296a06303eb4a03d7d9c83a895b06839c53e6d8d279e56d270",
+  "originHash" : "0271592b24e5dc1185a09e3f2d980d55521827815d397c9bce8e63d502a51e84",
   "pins" : [
     {
       "identity" : "lottie-ios",
@@ -8,15 +8,6 @@
       "state" : {
         "revision" : "047aa81b77adcbf583a966dfef620d17650cc656",
         "version" : "4.5.1"
-      }
-    },
-    {
-      "identity" : "purchases-ios-spm",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/RevenueCat/purchases-ios-spm.git",
-      "state" : {
-        "revision" : "263afd510152d8ed86e24979b32a5a4323b37d30",
-        "version" : "5.25.3"
       }
     }
   ],

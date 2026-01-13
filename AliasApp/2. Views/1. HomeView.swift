@@ -94,17 +94,17 @@ struct HomeView: View {
                     
                     ZStack {
                         HStack(spacing: -20){
-                            LottieView(animation: .named("red"))
+                            LottieView(animation: .named("ali_scared"))
                                 .playing()
                                 .looping()
                                 .frame(maxWidth: 153, maxHeight: 72)
-                            LottieView(animation: .named("green_happy"))
+                            LottieView(animation: .named("ali_happy"))
                                 .playing()
                                 .looping()
                                 .frame(maxWidth: 153, maxHeight: 72)
                         }
                         .padding(.top, 28)
-                        LottieView(animation: .named("yellow"))
+                        LottieView(animation: .named("ali_calm"))
                             .playing()
                             .looping()
                             .frame(maxWidth: 212, maxHeight: 100)

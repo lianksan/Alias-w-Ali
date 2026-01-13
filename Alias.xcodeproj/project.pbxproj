@@ -10,8 +10,6 @@
 		62454D772DA814EA009DB085 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 62454D762DA814EA009DB085 /* Localizable.xcstrings */; };
 		624A6E932D95C0DD00DD2592 /* Lottie-Dynamic in Embed Frameworks */ = {isa = PBXBuildFile; productRef = 6266836C2D8B456B00D5E2FC /* Lottie-Dynamic */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		6266836D2D8B456B00D5E2FC /* Lottie-Dynamic in Frameworks */ = {isa = PBXBuildFile; productRef = 6266836C2D8B456B00D5E2FC /* Lottie-Dynamic */; settings = {ATTRIBUTES = (Required, ); }; };
-		628DA90E2DEB6BF400A79E13 /* RevenueCat in Frameworks */ = {isa = PBXBuildFile; productRef = 628DA90D2DEB6BF400A79E13 /* RevenueCat */; };
-		628DA9102DEB6BF400A79E13 /* RevenueCatUI in Frameworks */ = {isa = PBXBuildFile; productRef = 628DA90F2DEB6BF400A79E13 /* RevenueCatUI */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -46,9 +44,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				628DA90E2DEB6BF400A79E13 /* RevenueCat in Frameworks */,
 				6266836D2D8B456B00D5E2FC /* Lottie-Dynamic in Frameworks */,
-				628DA9102DEB6BF400A79E13 /* RevenueCatUI in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -94,8 +90,6 @@
 			name = Alias;
 			packageProductDependencies = (
 				6266836C2D8B456B00D5E2FC /* Lottie-Dynamic */,
-				628DA90D2DEB6BF400A79E13 /* RevenueCat */,
-				628DA90F2DEB6BF400A79E13 /* RevenueCatUI */,
 			);
 			productName = Alias;
 			productReference = 6269798D2D78C8CB00679DEC /* Alias.app */;
@@ -131,7 +125,6 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				626683692D8B456B00D5E2FC /* XCRemoteSwiftPackageReference "lottie-ios" */,
-				628DA90C2DEB6BF400A79E13 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 6269798E2D78C8CB00679DEC /* Products */;
@@ -294,7 +287,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_ASSET_PATHS = "\"AliasApp/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -308,7 +301,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.liankevich.Alias;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -317,7 +310,7 @@
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
 		};
@@ -327,7 +320,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_ASSET_PATHS = "\"AliasApp/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -341,7 +334,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.liankevich.Alias;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -350,7 +343,7 @@
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
 		};
@@ -386,14 +379,6 @@
 				minimumVersion = 4.5.1;
 			};
 		};
-		628DA90C2DEB6BF400A79E13 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/RevenueCat/purchases-ios-spm.git";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 5.25.3;
-			};
-		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -401,16 +386,6 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 626683692D8B456B00D5E2FC /* XCRemoteSwiftPackageReference "lottie-ios" */;
 			productName = "Lottie-Dynamic";
-		};
-		628DA90D2DEB6BF400A79E13 /* RevenueCat */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 628DA90C2DEB6BF400A79E13 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */;
-			productName = RevenueCat;
-		};
-		628DA90F2DEB6BF400A79E13 /* RevenueCatUI */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 628DA90C2DEB6BF400A79E13 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */;
-			productName = RevenueCatUI;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

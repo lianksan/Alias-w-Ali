@@ -57,7 +57,7 @@ struct FinalView: View {
                 
                 VStack(spacing: 0) {
                     
-                    LottieView(animation: .named("yellow"))
+                    LottieView(animation: .named("ali_calm"))
                       .playing()
                       .looping()
                       .frame(maxWidth: .infinity, maxHeight: 100)
