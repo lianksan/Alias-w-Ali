@@ -40,14 +40,17 @@ The earlier figures (pl ~1239, uk ~329, be ~317, ru 2) counted **distinct words 
 
 ## Decisions and flags
 
-- **English "title":** this was not junk. "title" is a real noun and appeared twice in Easy. One copy sat out of alphabetical order between "difference" and "dimension", which looks like a copy/paste slip. The other is in its correct alphabetical place. I applied the normal rule and kept the first copy, so the word stays and the out-of-order copy is the one kept. The game sees the same word set either way.
+- **English "title":** this was not junk. "title" is a real noun and appeared twice in Easy. The copy kept by the dedupe rule sat out of alphabetical order, between "difference" and "dimension". It was then moved to its alphabetical place, between "tissue" and "tobacco".
 
 - **ё=е false positives, now restored:** the ё=е rule first flagged two pairs that are actually different words. Both are back in their original positions:
   - ru `нёбо` ("palate", Нормально) vs `небо` ("sky", Легко)
   - be `лёс` ("fate", Складана) vs `лес` ("forest", Лёгка)
   These were the only ё-based matches. The check script now treats these two pairs as allowed exceptions.
 
-- Polish had mixed-case pairs such as `Dziecko`/`dziecko` and `PRAWDA`/`Prawda`. The first copy was kept with its original casing, so some kept Polish words are still capitalised or all-caps, as in the source.
+- **Polish casing:** after dedupe, 135 Polish words still had capital letters. In a follow-up, 95 of them were lowercased, including days, months, compass directions, all-caps entries (`PRAWDA` → `prawda`, `SPISEK`, `LALKA`, `KTO`) and common nouns. `Jabłko Adama`, `Kod Morse'a` and `Czynnik Rh` only had their first letter lowercased.
+  - **Kept capitalised (40):** proper nouns and names (`Bóg`, `Kreml`, `Łukasz`, `Mars`, `Jupiter`, `Uran`, `Biblia`, `Amazonka`, `Panama`, `Minotaur`, `Pegaz`, `Goliat`, `Jonasz`, `Walhalla`, `Humpty Dumpty`, `Airbus`, `Fuhrer`, `Don Juanie`), feasts and religious terms (`Boże Narodzenie`, `Wielkanoc`, `Święto Trzech Króli`, `Wniebowstąpienie`, `Mesjasz`, `Zbawiciel`, `Śnieżna Dziewica`), peoples (`Polak`, `Irokezi`, `Papuas`, `Kozak`, `Marsjanin`), zodiac signs (`Wodnik`, `Koziorożec`) and acronyms (`ABC`, `TNT`, `OK`, `IV`, `P.S.`).
+  - **Judgment calls:** `Baran`, `Skorpion`, `Rak` and `Panna` are both zodiac signs and common nouns (ram, scorpion, crab, maiden), and were lowercased. `Ziemia` was lowercased, which reads as "soil" rather than the planet.
+  - **Left as is, look like junk:** `Roy`, `Tesk`, `I` and `pani.` (trailing period) are probably translation artefacts and are worth reviewing or removing.
 
 - JSON formatting is unchanged (2-space indent, raw UTF-8, trailing newline). The diff has 6 `+` lines: 5 Polish trimmed words and one `"pojemność"` that lost its trailing comma after the last word of its level was removed.
 
