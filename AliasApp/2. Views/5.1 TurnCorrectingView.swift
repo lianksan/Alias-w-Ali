@@ -81,7 +81,7 @@ struct TurnCorrectingView: View {
                             if gameManager.isGameOver {
                                 coordinator.goToFinal()
                             } else {
-                                coordinator.goToPreparing()
+                                coordinator.goToNextTurn()
                             }
                         }
                     )

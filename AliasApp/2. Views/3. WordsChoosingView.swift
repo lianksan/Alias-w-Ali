@@ -78,10 +78,7 @@ struct WordsChoosingView: View {
                         trailingSystemName: "arrow.right",
                         action: {
                             audio.playButton1()
-                            gameManager.wordsManager.choosenWordsSet = gameManager.wordsManager.wordsLevels
-                                .filter { selectedDifficulties.contains($0.title) }
-                                .flatMap { $0.words }
-                            gameManager.wordsManager.generateNewWord()
+                            gameManager.wordsManager.startGame(withLevels: selectedDifficulties)
                             coordinator.goToPreparing()
                         }
                     )
