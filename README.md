@@ -13,11 +13,11 @@ A party word-guessing game for iOS. Teams take turns explaining words to each ot
 
   | Language   | Words  |
   |------------|--------|
-  | English    | ~10,800 |
-  | Russian    | ~7,600 |
-  | Ukrainian  | ~7,500 |
-  | Belarusian | ~7,500 |
-  | Polish     | ~7,500 |
+  | English    | ~11,000 |
+  | Russian    | ~8,000 |
+  | Ukrainian  | ~7,600 |
+  | Belarusian | ~7,600 |
+  | Polish     | ~6,200 |
 
 - **Swipe or tap:** swipe the card right for “guessed”, left for “skip”
 - **Turn review:** after the timer runs out, the explaining team answers one last word, then everyone can fix mistakes before points are counted
