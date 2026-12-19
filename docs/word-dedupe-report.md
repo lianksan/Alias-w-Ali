@@ -45,7 +45,7 @@ The earlier figures (pl ~1239, uk ~329, be ~317, ru 2) counted **distinct words 
 - **⚠ ё=е false positives:** the rule removed two words that are actually different words:
   - ru `нёбо` ("palate", Нормально) was treated as `небо` ("sky", Легко).
   - be `лёс` ("fate", Складана) was treated as `лес` ("forest", Лёгка).
-  If you want them back, restore those two lines. They were the only ё-based merges.
+  **Both were restored** in a follow-up commit (they were the only ё-based merges), so the final ru Нормально and be Складана counts are one higher than in the table.
 
 - Polish had mixed-case pairs such as `Dziecko`/`dziecko` and `PRAWDA`/`Prawda`. The first copy was kept with its original casing, so some kept Polish words are still capitalised or all-caps, as in the source.
 
