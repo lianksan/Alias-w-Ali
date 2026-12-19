@@ -14,8 +14,11 @@ class WordsManager {
     
     var wordsLevels: [WordsSet] = []
     
+    /// Words still available in the current game.
     var choosenWordsSet: [String] = []
     var currentWordIndex: Int = -1
+    /// Titles of the levels picked for the current game; used to refill the pool when it runs out.
+    private var selectedLevelTitles: Set<String> = []
     private var currentLanguage: String?
 
     init() {
@@ -37,8 +40,32 @@ class WordsManager {
         currentLanguage = selectedLanguage
         let filename = "words_free_\(selectedLanguage)"
         wordsLevels = loadWordsData(from: filename) ?? []
+        resetGameWords()
+    }
+
+    func startGame(withLevels titles: Set<String>) {
+        selectedLevelTitles = titles
+        choosenWordsSet = wordsForSelectedLevels()
+        generateNewWord()
+    }
+
+    /// Called when every word of the selected levels has been used:
+    /// starts over with the same levels (words may repeat), never with levels the players didn't pick.
+    func refillFromSelectedLevels() {
+        choosenWordsSet = wordsForSelectedLevels()
+        currentWordIndex = -1
+    }
+
+    func resetGameWords() {
+        selectedLevelTitles = []
         choosenWordsSet = []
         currentWordIndex = -1
+    }
+
+    private func wordsForSelectedLevels() -> [String] {
+        wordsLevels
+            .filter { selectedLevelTitles.contains($0.title) }
+            .flatMap { $0.words }
     }
 
     func generateNewWord() {

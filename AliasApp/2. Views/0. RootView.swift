@@ -7,22 +7,18 @@ struct RootView: View {
     var body: some View {
         NavigationStack(path: coordinator.bindingForPath()) {
             HomeView()
-                .navigationDestination(for: String.self) { destination in
-                    switch destination {
-                    case "teams":
+                .navigationDestination(for: Route.self) { route in
+                    switch route {
+                    case .teams:
                         TeamsSettingView()
-                    case "words":
+                    case .words:
                         WordsChoosingView()
-                    case "preparing":
+                    case .preparing:
                         PreparingView()
-                    case "round":
+                    case .round:
                         RoundView()
-                    case "correcting":
-                        TurnCorrectingView()
-                    case "final":
+                    case .final:
                         FinalView()
-                    default:
-                        EmptyView()
                     }
                 }
         }

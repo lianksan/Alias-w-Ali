@@ -42,16 +42,21 @@ class GameManager {
         teamsManager.addPoints(to: teamsManager.currentTeam, roundPoints)
         roundWordsStorage.clear()
         teamsManager.goToNextTeam()
-        if teamsManager.currentTeamIndex == 0 {
-            roundManager.roundNumber += 1
-            if teamsManager.teams.contains(where: { $0.score > roundManager.pointsToWin }) {
-                let maxScore = teamsManager.teams.map { $0.score }.max() ?? 0
-                for i in teamsManager.teams.indices {
-                    teamsManager.teams[i].isWinner = teamsManager.teams[i].score == maxScore
-                }
-                isGameOver = true
-            }
+
+        // Game can only end after a full cycle, so every team gets the same number of turns.
+        guard teamsManager.currentTeamIndex == 0 else { return }
+        roundManager.roundNumber += 1
+
+        let scores = teamsManager.teams.map { $0.score }
+        guard let maxScore = scores.max(), maxScore >= roundManager.pointsToWin else { return }
+
+        // Tie for first place: keep playing full rounds until there is a single leader.
+        guard scores.filter({ $0 == maxScore }).count == 1 else { return }
+
+        for i in teamsManager.teams.indices {
+            teamsManager.teams[i].isWinner = teamsManager.teams[i].score == maxScore
         }
+        isGameOver = true
     }
     
     func newGame() {
@@ -62,13 +67,13 @@ class GameManager {
             teamsManager.teams[index].score = 0
             teamsManager.teams[index].isWinner = false
         }
-        wordsManager.choosenWordsSet = []
-        wordsManager.currentWordIndex = -1
+        roundWordsStorage.clear()
+        wordsManager.resetGameWords()
     }
 
     func ensureWordIsAvailable() {
         if wordsManager.choosenWordsSet.isEmpty {
-            wordsManager.choosenWordsSet = wordsManager.wordsLevels.flatMap { $0.words }
+            wordsManager.refillFromSelectedLevels()
         }
 
         if wordsManager.currentWord == nil && !wordsManager.choosenWordsSet.isEmpty {
