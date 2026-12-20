@@ -16,20 +16,8 @@ struct HeaderView: View {
 
     private let showLanguagePopup: Binding<Bool>?
 
-    @AppStorage("SelectedLanguage")
-    private var selectedLanguage: String =
-        Locale.current.language.languageCode?.identifier ?? "en"
-
-    private var languageShortTitle: String {
-        switch selectedLanguage {
-        case "en": return "English"
-        case "pl": return "Polski"
-        case "ru": return "Русский"
-        case "be": return "Беларуская"
-        case "uk": return "Українська"
-        default: return selectedLanguage
-        }
-    }
+    @AppStorage(AppLanguage.storageKey)
+    private var selectedLanguage: AppLanguage = .current()
 
     init(
         leftButtonType: LeftButtonType,
@@ -62,7 +50,6 @@ struct HeaderView: View {
                 .allowsHitTesting(false)
         }
         .roundedFont(size: 16, weight: .medium, color: Color("White70"))
-//        .background(Color("Black100")
         .alert("End the game?", isPresented: $showCloseAlert) {
             Button("No, play", role: .cancel) {}
             Button("Yes, end", role: .destructive) {
@@ -106,7 +93,7 @@ struct HeaderView: View {
             } label: {
                 HStack(spacing: 8) {
                     Image(systemName: "globe")
-                    Text(languageShortTitle)
+                    Text(selectedLanguage.displayName)
                         .roundedFont(size: 16, weight: .medium, color: Color("White70"))
                 }
                 .padding(.horizontal, 20)

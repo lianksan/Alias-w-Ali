@@ -5,17 +5,8 @@ struct LanguageSelectionOverlay: View {
 
     @Environment(AudioManager.self) private var audio
 
-    @AppStorage("SelectedLanguage")
-    private var selectedLanguage: String =
-        Locale.current.language.languageCode?.identifier ?? "en"
-
-    private let languages: [(code: String, title: String)] = [
-        ("en", "English"),
-        ("ru", "Русский"),
-        ("be", "Беларуская"),
-        ("uk", "Українська"),
-        ("pl", "Polski")
-    ]
+    @AppStorage(AppLanguage.storageKey)
+    private var selectedLanguage: AppLanguage = .current()
 
     var body: some View {
         
@@ -32,8 +23,8 @@ struct LanguageSelectionOverlay: View {
             VStack(spacing: 48) {
                 
                 VStack(spacing: 0) {
-                    ForEach(languages, id: \.code) { lang in
-                        languageButton(label: lang.title, code: lang.code)
+                    ForEach(AppLanguage.allCases, id: \.self) { language in
+                        languageButton(for: language)
                     }
                 }
 
@@ -54,15 +45,15 @@ struct LanguageSelectionOverlay: View {
     
     // MARK: Language row
 
-    private func languageButton(label: String, code: String) -> some View {
-        let isActive = (code == selectedLanguage)
+    private func languageButton(for language: AppLanguage) -> some View {
+        let isActive = (language == selectedLanguage)
 
         return Button {
             audio.playButton2()
-            selectedLanguage = code
+            selectedLanguage = language
             onClose()
         } label: {
-            Text(label)
+            Text(language.displayName)
                 .roundedFont(
                     size: 28,
                     weight: .heavy,
