@@ -70,12 +70,12 @@ class NavigationCoordinator {
 
     /// Single assignment (instead of several removeLast calls) so SwiftUI
     /// sees one path change and animates it as a single push.
-    private var pathWithoutTurnScreens: [Route] {
+    private func dropCurrentTurn() {
         var trimmed = path
         while let last = trimmed.last, last.isTurnScreen {
             trimmed.removeLast()
         }
-        return trimmed
+        path = trimmed
     }
 }
 
