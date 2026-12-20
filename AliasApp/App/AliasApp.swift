@@ -10,12 +10,19 @@ import SwiftUI
 @main
 struct AliasApp: App {
     
-    var gameManager = GameManager()
-    var coordinator = NavigationCoordinator()
-    var audioManager = AudioManager.shared
+    @State private var gameManager: GameManager
+    @State private var coordinator = NavigationCoordinator()
+    @State private var audioManager = AudioManager.shared
     
-    @AppStorage("SelectedLanguage") var selectedLanguage = Locale.current.language.languageCode?.identifier ?? "en"
-    @State private var isReloading = false
+    @AppStorage private var selectedLanguage: AppLanguage
+    
+    init() {
+        // The managers load words and team names on creation, so the language must be stored
+        // first. Don't give gameManager an inline default: it would run before this line.
+        let language = AppLanguage.resolve()
+        _selectedLanguage = AppStorage(wrappedValue: language, AppLanguage.storageKey)
+        _gameManager = State(initialValue: GameManager())
+    }
     
     var body: some Scene {
         WindowGroup {
@@ -23,7 +30,7 @@ struct AliasApp: App {
                     .environment(gameManager)
                     .environment(coordinator)
                     .environment(audioManager)
-                    .environment(\.locale, Locale(identifier: selectedLanguage))
+                    .environment(\.locale, selectedLanguage.locale)
                     .id(selectedLanguage) // 💥 пересоздание дерева
         }
     }

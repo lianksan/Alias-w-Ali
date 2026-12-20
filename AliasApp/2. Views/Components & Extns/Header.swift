@@ -11,33 +11,25 @@ struct HeaderView: View {
     
     let leftButtonType: LeftButtonType
     let title: LocalizedStringKey
+    /// Whether the close button asks before ending the game. Off when the game is already over.
+    private let confirmsClose: Bool
     
     @State private var showCloseAlert = false
 
     private let showLanguagePopup: Binding<Bool>?
 
-    @AppStorage("SelectedLanguage")
-    private var selectedLanguage: String =
-        Locale.current.language.languageCode?.identifier ?? "en"
-
-    private var languageShortTitle: String {
-        switch selectedLanguage {
-        case "en": return "English"
-        case "pl": return "Polski"
-        case "ru": return "Русский"
-        case "be": return "Беларуская"
-        case "uk": return "Українська"
-        default: return selectedLanguage
-        }
-    }
+    @AppStorage(AppLanguage.storageKey)
+    private var selectedLanguage: AppLanguage = .current()
 
     init(
         leftButtonType: LeftButtonType,
         title: LocalizedStringKey,
+        confirmsClose: Bool = true,
         showLanguagePopup: Binding<Bool>? = nil
     ) {
         self.leftButtonType = leftButtonType
         self.title = title
+        self.confirmsClose = confirmsClose
         self.showLanguagePopup = showLanguagePopup
     }
 
@@ -62,16 +54,19 @@ struct HeaderView: View {
                 .allowsHitTesting(false)
         }
         .roundedFont(size: 16, weight: .medium, color: Color("White70"))
-//        .background(Color("Black100")
         .alert("End the game?", isPresented: $showCloseAlert) {
             Button("No, play", role: .cancel) {}
             Button("Yes, end", role: .destructive) {
-                gameManager.newGame()
-                coordinator.reset()
+                endGame()
             }
         } message: {
             Text("The points scored by the teams will be erased.")
         }
+    }
+    
+    private func endGame() {
+        gameManager.newGame()
+        coordinator.reset()
     }
     
     // MARK: Left button
@@ -93,7 +88,11 @@ struct HeaderView: View {
         case .close:
             Button {
                 audio.playButton2()
-                showCloseAlert = true
+                if confirmsClose {
+                    showCloseAlert = true
+                } else {
+                    endGame()
+                }
             } label: {
                 Image(systemName: "xmark")
                     .frame(width: 60, height: 48)
@@ -106,7 +105,7 @@ struct HeaderView: View {
             } label: {
                 HStack(spacing: 8) {
                     Image(systemName: "globe")
-                    Text(languageShortTitle)
+                    Text(selectedLanguage.displayName)
                         .roundedFont(size: 16, weight: .medium, color: Color("White70"))
                 }
                 .padding(.horizontal, 20)

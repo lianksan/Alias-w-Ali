@@ -12,10 +12,10 @@ class TeamsManager {
     
     var teams: [Team] = []
     private(set) var defaultTeamNames: [String] = []
-    private var lastLanguage: String?
+    private var currentLanguage: AppLanguage?
 
     init() {
-        loadTeamNamesForCurrentLanguage()
+        loadTeamNamesForCurrentLanguageIfNeeded()
         
         addNewTeam()
         addNewTeam()
@@ -25,21 +25,18 @@ class TeamsManager {
             object: nil,
             queue: .main
         ) { [weak self] _ in
-            self?.loadTeamNamesForCurrentLanguage()
+            self?.loadTeamNamesForCurrentLanguageIfNeeded()
         }
     }
 
-    private func loadTeamNamesForCurrentLanguage() {
-        let lang = UserDefaults.standard.string(forKey: "SelectedLanguage") ?? "en"
-        let filename = "teams_\(lang)"
+    private func loadTeamNamesForCurrentLanguageIfNeeded() {
+        let selectedLanguage = AppLanguage.current()
+        guard selectedLanguage != currentLanguage else { return }
+
+        currentLanguage = selectedLanguage
+        let filename = "teams_\(selectedLanguage.rawValue)"
         defaultTeamNames = loadStringArray(from: filename) ?? []
-
-        let languageChanged = lastLanguage != nil && lang != lastLanguage
-        lastLanguage = lang
-
-        if languageChanged {
-            applyDefaultNamesToTeams()
-        }
+        applyDefaultNamesToTeams()
     }
     
     func addNewTeam() {
@@ -50,12 +47,6 @@ class TeamsManager {
     }
     func removeTeam(_ team: Team) {
         teams.removeAll { $0.id == team.id }
-    }
-    
-    func updateTeamName(_ team: Team, newName: String) {
-        if let index = teams.firstIndex(where: { $0.id == team.id }) {
-            teams[index].name = newName
-        }
     }
     
     var currentTeamIndex: Int = 0

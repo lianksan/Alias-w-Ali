@@ -19,7 +19,7 @@ class WordsManager {
     var currentWordIndex: Int = -1
     /// Titles of the levels picked for the current game; used to refill the pool when it runs out.
     private var selectedLevelTitles: Set<String> = []
-    private var currentLanguage: String?
+    private var currentLanguage: AppLanguage?
 
     init() {
         loadWordsForCurrentLanguageIfNeeded()
@@ -34,11 +34,11 @@ class WordsManager {
     }
 
     private func loadWordsForCurrentLanguageIfNeeded() {
-        let selectedLanguage = UserDefaults.standard.string(forKey: "SelectedLanguage") ?? "en"
+        let selectedLanguage = AppLanguage.current()
         guard selectedLanguage != currentLanguage else { return }
 
         currentLanguage = selectedLanguage
-        let filename = "words_free_\(selectedLanguage)"
+        let filename = "words_free_\(selectedLanguage.rawValue)"
         wordsLevels = loadWordsData(from: filename) ?? []
         resetGameWords()
     }
