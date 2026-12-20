@@ -31,7 +31,7 @@ A party word-guessing game for iOS. Teams take turns explaining words to each ot
 4. **Preparing** — scoreboard, shows whose turn it is
 5. **Round** — explain as many words as possible before time runs out
 6. **Review** — tap a word to flip guessed / skipped, then confirm
-7. Repeat until a team reaches the target after a full cycle of turns → **Final** screen
+7. Repeat until a team reaches the target after a full cycle of turns (a tie for first place plays on) → **Final** screen
 
 ## Tech stack
 
@@ -39,6 +39,7 @@ A party word-guessing game for iOS. Teams take turns explaining words to each ot
 - iOS 17+
 - [Lottie](https://github.com/airbnb/lottie-ios) 4.5 via Swift Package Manager
 - String Catalog (`Localizable.xcstrings`) for UI localization
+- Background music is AAC (`.m4a`); the audio session is `.ambient`, so the game doesn't stop music from other apps
 - No backend, no accounts, no analytics — everything runs on device
 
 ## Project structure
@@ -46,7 +47,7 @@ A party word-guessing game for iOS. Teams take turns explaining words to each ot
 ```
 AliasApp/
 ├── App/                     # @main entry point, environment wiring
-├── 1. Models/               # Team, WordsSet, RoundWord + JSON loaders
+├── 1. Models/               # AppLanguage, Team, WordsSet, RoundWord + JSON loaders
 ├── 2. Views/                # One file per screen, in navigation order
 │   └── Components & Extns/  # Header, BigButton, Stepper, Toggle, etc.
 ├── 3. Managers/             # Game state and services
@@ -73,8 +74,8 @@ State lives in `@Observable` managers injected through `.environment(...)`. Navi
 Requirements: Xcode 16+, iOS 17+ simulator or device.
 
 ```bash
-git clone https://github.com/lianksan/Alias-w-Ali.git
-cd Alias-w-Ali
+git clone https://github.com/lianksan/alias-with-ali.git
+cd alias-with-ali
 open Alias.xcodeproj
 ```
 
@@ -91,7 +92,7 @@ Xcode resolves the Lottie package automatically. Select the **Alias** scheme and
    `icon` is an SF Symbol name.
 2. Add `teams_<code>.json` to `Resources/Team names/` — a flat array of strings.
 3. Add the language to `Localizable.xcstrings` and translate the UI strings.
-4. Add the language to the list in `LanguageSelectionOverlay` and to `languageShortTitle` in `HeaderView`.
+4. Add a case to `AppLanguage` (`AliasApp/1. Models/AppLanguage.swift`). The raw value is the language code and must match the `<code>` in the file names above. Add its `displayName` in the `switch` — the language's own name, shown in the header and the language list. The compiler flags that `switch` if you forget it. The case order is the order in the language list. The list, the header, the locale and the word and team-name loading all follow from `AppLanguage`, so nothing else needs changing.
 
 ## Author
 
