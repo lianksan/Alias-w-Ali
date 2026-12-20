@@ -45,6 +45,9 @@ struct HomeView: View {
                 VStack(spacing: 8) {
                     Text("app_name")
                         .roundedFont(size: 48, weight: .heavy, color: Color("White100"))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.5)
+                        .padding(.horizontal, 20)
                     Text("Explain words without using their parts, translations, cognates, gestures, facial expressions or pointing to objects.")
                         .roundedFont(size: 14, weight: .regular, color: Color("White70"))
                         .frame(maxWidth: 320)
@@ -131,7 +134,7 @@ struct HomeView: View {
                         HStack(spacing: 4) {
                             Text("Developed by")
                                 .roundedFont(size: 14, weight: .regular, color: Color("Black70"))
-                            Link(destination: URL(string: "https://buymeacoffee.com/lenkevich")!) {
+                            Link(destination: URL(string: "https://lianksan.github.io")!) {
                                 Text("Pavel Liankevich")
                                     .roundedFont(size: 14, weight: .regular, color: Color("Black70"))
                                     .underline()
