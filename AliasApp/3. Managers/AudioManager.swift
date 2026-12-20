@@ -6,7 +6,7 @@ import UIKit
 class AudioManager {
     static let shared = AudioManager()
     
-    var bgPlayer: AVAudioPlayer?
+    private var bgPlayer: AVAudioPlayer?
     private var btn1Player: AVAudioPlayer?
     private var btn2Player: AVAudioPlayer?
     private var countdownPlayer: AVAudioPlayer?
@@ -23,11 +23,22 @@ class AudioManager {
     private(set) var isPlaying = false
 
     private init() {
+        configureAudioSession()
         setupAllAudio()
     }
 
+    private func configureAudioSession() {
+        do {
+            let session = AVAudioSession.sharedInstance()
+            try session.setCategory(.ambient)
+            try session.setActive(true)
+        } catch {
+            print("Audio session setup failed: \(error)")
+        }
+    }
+
     private func setupAllAudio() {
-        bgPlayer = loadAudio(named: "bg-track", loops: -1, enableRate: true)
+        bgPlayer = loadAudio(named: "bg-track", ext: "m4a", loops: -1)
         correctPlayer = loadAudio(named: "soundGuessed", loops: 0)
         skipPlayer = loadAudio(named: "soundSkipped", loops: 0)
         btn1Player = loadAudio(named: "beep", loops: 0)
@@ -45,8 +56,8 @@ class AudioManager {
 
     // MARK: - Audio loading
 
-    private func loadAudio(named name: String, loops: Int, enableRate: Bool = false) -> AVAudioPlayer? {
-        guard let url = Bundle.main.url(forResource: name, withExtension: "wav") else {
+    private func loadAudio(named name: String, ext: String = "wav", loops: Int) -> AVAudioPlayer? {
+        guard let url = Bundle.main.url(forResource: name, withExtension: ext) else {
             print("Audio file \(name) not found")
             return nil
         }
