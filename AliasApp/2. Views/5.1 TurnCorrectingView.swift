@@ -44,7 +44,7 @@ struct TurnCorrectingView: View {
                             }
                             .frame(maxWidth: .infinity)
                             .onTapGesture {
-                                AudioManager.shared.playButton2()
+                                audio.playButton2()
                                 gameManager.roundWordsStorage.toggleGuess(for: word)
                             }
                             .frame(height: 48)
@@ -62,9 +62,6 @@ struct TurnCorrectingView: View {
                 VStack(spacing: 20) {
                     
                     VStack(spacing: 0) {
-//                        Text("Round result:")
-//                            .multilineTextAlignment(.trailing)
-//                            .roundedFont(size: 16, weight: .medium, color: Color("Black70"))
                         Text("Points: \(gameManager.roundWordsStorage.calculatePoints(applySkipPenalty: gameManager.skipPenaltyEnabled))")
                             .roundedFont(size: 40, weight: .heavy, color: Color("Black100"))
                     }
@@ -76,7 +73,7 @@ struct TurnCorrectingView: View {
                         fillColor: Color("Black100"),
                         trailingSystemName: "arrow.right",
                         action: {
-                            AudioManager.shared.playButton1()
+                            audio.playButton1()
                             gameManager.nextTurn()
                             if gameManager.isGameOver {
                                 coordinator.goToFinal()

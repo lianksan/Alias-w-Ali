@@ -1,6 +1,5 @@
 import SwiftUI
 import Lottie
-import AVFoundation
 
 struct RoundView: View {
     

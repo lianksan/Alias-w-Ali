@@ -140,7 +140,7 @@ struct DifficultyCard: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
 
                 Image(systemName: "checkmark")
-                    .roundedFont(size: 24, weight: .semibold, color: isSelected ? Color("Black100") : Color("Black100"))
+                    .roundedFont(size: 24, weight: .semibold, color: Color("Black100"))
             }
             .frame(height: 120)
             .padding(.horizontal, 32)

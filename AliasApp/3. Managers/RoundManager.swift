@@ -14,7 +14,4 @@ class RoundManager {
     var roundTime: Int = 60
     var pointsToWin: Int = 100
 
-    func nextRound() {
-        roundNumber += 1
-    }
 }

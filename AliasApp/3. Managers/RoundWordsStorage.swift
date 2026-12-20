@@ -4,12 +4,6 @@ import Foundation
 class RoundWordsStorage {
     
     private(set) var words: [RoundWord] = [
-//        RoundWord(word: "Apple", isGuessed: true),
-//        RoundWord(word: "Dog", isGuessed: true),
-//        RoundWord(word: "Decomposition", isGuessed: false),
-//        RoundWord(word: "Computer", isGuessed: true),
-//        RoundWord(word: "Coffee", isGuessed: false),
-//        RoundWord(word: "Orange", isGuessed: false),
     ]
     
     var guessedCount: Int {
