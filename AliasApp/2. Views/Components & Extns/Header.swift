@@ -11,6 +11,8 @@ struct HeaderView: View {
     
     let leftButtonType: LeftButtonType
     let title: LocalizedStringKey
+    /// Whether the close button asks before ending the game. Off when the game is already over.
+    private let confirmsClose: Bool
     
     @State private var showCloseAlert = false
 
@@ -22,10 +24,12 @@ struct HeaderView: View {
     init(
         leftButtonType: LeftButtonType,
         title: LocalizedStringKey,
+        confirmsClose: Bool = true,
         showLanguagePopup: Binding<Bool>? = nil
     ) {
         self.leftButtonType = leftButtonType
         self.title = title
+        self.confirmsClose = confirmsClose
         self.showLanguagePopup = showLanguagePopup
     }
 
@@ -53,12 +57,16 @@ struct HeaderView: View {
         .alert("End the game?", isPresented: $showCloseAlert) {
             Button("No, play", role: .cancel) {}
             Button("Yes, end", role: .destructive) {
-                gameManager.newGame()
-                coordinator.reset()
+                endGame()
             }
         } message: {
             Text("The points scored by the teams will be erased.")
         }
+    }
+    
+    private func endGame() {
+        gameManager.newGame()
+        coordinator.reset()
     }
     
     // MARK: Left button
@@ -80,7 +88,11 @@ struct HeaderView: View {
         case .close:
             Button {
                 audio.playButton2()
-                showCloseAlert = true
+                if confirmsClose {
+                    showCloseAlert = true
+                } else {
+                    endGame()
+                }
             } label: {
                 Image(systemName: "xmark")
                     .frame(width: 60, height: 48)

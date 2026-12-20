@@ -49,7 +49,7 @@ struct FinalView: View {
                 
                 // MARK: Header
                 
-                HeaderView(leftButtonType: .close, title: "Game is finished")
+                HeaderView(leftButtonType: .close, title: "Game is finished", confirmsClose: false)
                 
                 Spacer()
                 
