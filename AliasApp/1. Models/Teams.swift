@@ -12,7 +12,6 @@ struct Team: Identifiable {
     
     let id = UUID()
     var name: String
-    var playersCount: Int = 2
     var score: Int = 0
     var isWinner: Bool = false
     
